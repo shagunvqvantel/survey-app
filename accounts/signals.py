@@ -7,7 +7,7 @@ from .models import UserProfile
 
 
 def _get_admin_emails():
-    raw = os.environ.get('ADMIN_EMAILS', '')
+    raw = os.environ.get('ADMIN_EMAILS') or os.environ.get('ADMIN_EMAIL') or ''
     return {email.strip().strip('"\'').lower() for email in raw.split(',') if email.strip().strip('"\'')}
 
 
