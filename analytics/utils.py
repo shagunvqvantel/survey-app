@@ -1,4 +1,4 @@
-from django.db.models import Count, Q, Avg
+from django.db.models import Count, Q
 from surveys.models import Survey, Response, ResponseAnswer, SentimentAnalysis
 import logging
 
@@ -55,7 +55,6 @@ def get_platform_analytics(user):
     total_surveys = surveys.count()
     total_participants = Response.objects.filter(survey__created_by=user).values('user').distinct().count()
     total_responses = Response.objects.filter(survey__created_by=user, is_complete=True).count()
-    average_completion_rate = surveys.aggregate(avg_rate=Avg('responses__is_complete'))
 
     sentiments = SentimentAnalysis.objects.filter(
         response__survey__created_by=user

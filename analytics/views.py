@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from surveys.models import Survey
@@ -12,7 +12,10 @@ logger = logging.getLogger(__name__)
 @login_required(login_url='login')
 def analytics_dashboard_view(request):
     """Analytics dashboard for admins"""
-    profile = request.user.userprofile
+    try:
+        profile = request.user.userprofile
+    except UserProfile.DoesNotExist:
+        profile = UserProfile.objects.create(user=request.user, role='user')
     if profile.role != 'admin':
         messages.error(request, 'You do not have permission to access this page.')
         return redirect('dashboard')
