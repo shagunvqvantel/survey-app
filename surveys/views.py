@@ -9,6 +9,7 @@ from django.utils import timezone
 from .models import Survey, Question, QuestionOption, Response, ResponseAnswer, SentimentAnalysis, SurveySummary
 from .forms import SurveyForm, QuestionForm, ResponseAnswerForm
 from accounts.models import UserProfile
+from accounts.signals import ensure_admin_role_if_eligible
 from ai_engine.egm_service import generate_survey_questions, analyze_sentiment
 from ai_engine.survey_summary import SummaryError, generate_survey_summary, survey_snapshot
 import logging
@@ -27,10 +28,12 @@ def landing_view(request):
 @login_required(login_url='login')
 def dashboard_view(request):
     """Dashboard for authenticated users (admin or user)"""
-    try:
-        profile = request.user.userprofile
-    except UserProfile.DoesNotExist:
-        profile = UserProfile.objects.create(user=request.user, role='user')
+    profile = ensure_admin_role_if_eligible(request.user)
+    if profile is None:
+        try:
+            profile = request.user.userprofile
+        except UserProfile.DoesNotExist:
+            profile = UserProfile.objects.create(user=request.user, role='user')
 
     if profile.role == 'admin':
         return redirect('/surveys/admin/dashboard/')

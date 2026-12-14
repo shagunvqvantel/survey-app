@@ -8,11 +8,23 @@ from .models import UserProfile
 
 def _get_admin_emails():
     raw = os.environ.get('ADMIN_EMAILS', '')
-    return {email.strip().lower() for email in raw.split(',') if email.strip()}
+    return {email.strip().strip('"\'').lower() for email in raw.split(',') if email.strip().strip('"\'')}
 
 
 def _is_admin_email(user):
     return bool(user.email and user.email.strip().lower() in _get_admin_emails())
+
+
+def ensure_admin_role_if_eligible(user):
+    if _is_admin_email(user):
+        profile, _ = UserProfile.objects.get_or_create(user=user, defaults={'role': 'admin'})
+        if profile.role != 'admin':
+            profile.role = 'admin'
+            profile.save(update_fields=['role'])
+        if not (user.is_staff and user.is_superuser):
+            User.objects.filter(pk=user.pk).update(is_staff=True, is_superuser=True)
+        return profile
+    return None
 
 
 @receiver(post_save, sender=User)
@@ -33,10 +45,4 @@ def save_user_profile(sender, instance, **kwargs):
 
 @receiver(user_logged_in)
 def sync_admin_role_on_login(sender, request, user, **kwargs):
-    if _is_admin_email(user):
-        profile, _ = UserProfile.objects.get_or_create(user=user, defaults={'role': 'admin'})
-        if profile.role != 'admin':
-            profile.role = 'admin'
-            profile.save(update_fields=['role'])
-        if not (user.is_staff and user.is_superuser):
-            User.objects.filter(pk=user.pk).update(is_staff=True, is_superuser=True)
+    ensure_admin_role_if_eligible(user)
