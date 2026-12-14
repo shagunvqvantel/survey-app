@@ -22,11 +22,10 @@
                 <h5 class="mt-5 mb-3">Generated Questions</h5>
                 <div id="questionsList">
                     {% for question in generated_questions %}
-                    <div class="card mb-3 question-item" data-index="{{ forloop.counter0 }}">
+                    <div class="card mb-3 question-item" data-index="{{ forloop.counter0 }}" data-question-type="{{ question.question_type }}">
                         <div class="card-body">
                             <div class="d-flex justify-content-between mb-2">
                                 <strong>Q{{ forloop.counter }}. {{ question.question_text }}</strong>
-                                <small class="badge bg-info">{{ question.question_type|title }}</small>
                             </div>
                             {% if question.options %}
                             <div class="ms-3">
@@ -80,7 +79,7 @@ function saveSurvey() {
     document.querySelectorAll('.question-item').forEach(item => {
         const index = item.getAttribute('data-index');
         const questionText = item.querySelector('strong').textContent.replace(/^Q\d+\.\s/, '');
-        const questionType = item.querySelector('.badge').textContent.toLowerCase().replace('rating', 'rating').replace('multiple choice', 'multiple_choice');
+        const questionType = (item.getAttribute('data-question-type') || 'text').toLowerCase();
 
         questions.push({
             question_text: questionText,
