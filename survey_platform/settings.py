@@ -16,7 +16,10 @@ DEBUG = config('DEBUG', default=True, cast=bool)
 ENVIRONMENT = config('ENVIRONMENT', default='development')
 
 # Allowed Hosts
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1,*').split(',')
+ALLOWED_HOSTS = [h.strip() for h in config('ALLOWED_HOSTS', default='localhost,127.0.0.1,*').split(',') if h.strip()]
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -121,6 +124,9 @@ LOGOUT_REDIRECT_URL = 'landing'
 
 # Production Security Settings
 if not DEBUG:
+    # Trust Render's reverse proxy SSL header
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
     # HTTPS and Security
     SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', default=True, cast=bool)
     SESSION_COOKIE_SECURE = True
@@ -135,10 +141,13 @@ if not DEBUG:
     }
     
     # CSRF and Host Settings
-    CSRF_TRUSTED_ORIGINS = config(
-        'CSRF_TRUSTED_ORIGINS',
-        default='https://localhost:8000'
-    ).split(',')
+    CSRF_TRUSTED_ORIGINS = [
+        o.strip() for o in config('CSRF_TRUSTED_ORIGINS', default='https://localhost:8000').split(',') if o.strip()
+    ]
+    if RENDER_EXTERNAL_HOSTNAME:
+        render_origin = f"https://{RENDER_EXTERNAL_HOSTNAME}"
+        if render_origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(render_origin)
     
     # Security Headers
     SECURE_HSTS_SECONDS = 31536000  # 1 year
