@@ -1,0 +1,435 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ survey.title }} - Question {{ question_num }}{% endblock %}
+
+{% block content %}
+<div class="survey-wrapper">
+    <div class="survey-card">
+        <!-- Question Number & Progress -->
+        <div class="question-number">
+            Question {{ question_num }} of {{ total_questions }}
+        </div>
+
+        <!-- Question Text -->
+        <h3 class="question-text">{{ question.question_text }}</h3>
+
+        <form method="post" class="answer-form">
+            {% csrf_token %}
+
+            <!-- Error Messages -->
+            {% if form.answer.errors %}
+            <div class="alert alert-danger alert-sm mb-3">
+                {{ form.answer.errors }}
+            </div>
+            {% endif %}
+
+            <!-- Options Section -->
+            <div class="options-container">
+                {% if question.question_type == 'rating' %}
+                    <div class="options-grid">
+                        {{ form.answer }}
+                    </div>
+                {% elif question.question_type == 'multiple_choice' %}
+                    <div class="options-grid">
+                        {{ form.answer }}
+                    </div>
+                {% else %}
+                    <div class="text-answer-wrapper">
+                        {{ form.answer }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="button-row">
+                {% if question_num > 1 %}
+                <a href="{% url 'take_survey_question' survey.id question_num|add:'-1' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Previous
+                </a>
+                {% else %}
+                <div class="btn-placeholder"></div>
+                {% endif %}
+
+                {% if question_num < total_questions %}
+                <button type="submit" class="btn btn-primary">
+                    Next <i class="bi bi-arrow-right"></i>
+                </button>
+                {% else %}
+                <button type="submit" class="btn btn-primary">
+                    Review <i class="bi bi-arrow-right"></i>
+                </button>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+/* Wrapper - Centers card on page */
+.survey-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Single Card Container */
+.survey-card {
+    background: rgba(15, 18, 24, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+    padding: 32px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.survey-card:hover {
+    background: rgba(15, 18, 24, 0.52);
+    border-color: rgba(244, 81, 30, 0.5);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Question Number */
+.question-number {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* Question Text */
+.question-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0 0 24px 0;
+    padding: 0;
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Answer Form */
+.answer-form {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Error Alert - Small version */
+.alert-sm {
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    margin-bottom: 16px !important;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: rgba(254, 205, 211, 0.95);
+    border-radius: 8px;
+}
+
+/* Options Container */
+.options-container {
+    margin-bottom: 32px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Two-Column Grid for Multiple Choice/Rating */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Clean Django fieldset */
+.options-grid fieldset {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Clean list */
+.options-grid ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: contents;
+}
+
+/* Individual Option Item */
+.options-grid li {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 28px;
+    box-sizing: border-box;
+}
+
+/* Option Label */
+.options-grid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-weight: 400;
+    color: #FFFFFF;
+    cursor: pointer;
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Radio & Checkbox Inputs */
+.options-grid input[type="radio"],
+.options-grid input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    flex-shrink: 0;
+    margin-top: 4px !important;
+    accent-color: #F4511E;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Select Dropdown */
+.options-grid select,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(15, 18, 24, 0.42) !important;
+    backdrop-filter: blur(16px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(120%) !important;
+    color: #FFFFFF !important;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23FFFFFF' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    background-size: 12px !important;
+    padding-right: 32px !important;
+}
+
+select:hover {
+    border-color: rgba(244, 81, 30, 0.6) !important;
+    background-color: rgba(15, 18, 24, 0.52) !important;
+    box-shadow: 0 0 8px rgba(244, 81, 30, 0.3) !important;
+}
+
+select:focus {
+    outline: none !important;
+    border-color: rgba(244, 81, 30, 0.8) !important;
+    background-color: rgba(15, 18, 24, 0.52) !important;
+    box-shadow: 0 0 0 3px rgba(244, 81, 30, 0.25) !important;
+}
+
+select:focus-visible {
+    outline: none !important;
+    border-color: rgba(244, 81, 30, 0.8) !important;
+    box-shadow: 0 0 0 3px rgba(244, 81, 30, 0.25) !important;
+}
+
+/* Styling for option items in dropdown */
+select option {
+    background: linear-gradient(135deg, rgba(15, 18, 24, 0.9), rgba(45, 55, 72, 0.9)) !important;
+    color: #FFFFFF !important;
+    padding: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+select option:checked {
+    background: linear-gradient(135deg, rgba(244, 81, 30, 0.6), rgba(244, 81, 30, 0.4)) !important;
+    color: #FFFFFF !important;
+}
+
+select option:hover {
+    background: linear-gradient(135deg, rgba(244, 81, 30, 0.7), rgba(244, 81, 30, 0.5)) !important;
+    color: #FFFFFF !important;
+}
+
+/* Firefox specific styling */
+select {
+    background-color: rgba(15, 18, 24, 0.42) !important;
+}
+
+/* Text Answer Wrapper */
+.text-answer-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.text-answer-wrapper textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    font-family: inherit;
+    font-size: 1rem;
+    color: #FFFFFF;
+    box-sizing: border-box;
+    resize: vertical;
+    transition: all 0.2s ease;
+}
+
+.text-answer-wrapper textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.text-answer-wrapper textarea:focus {
+    outline: none;
+    border-color: rgba(244, 81, 30, 0.6);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(244, 81, 30, 0.25);
+}
+
+/* Button Row - Side by Side */
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Button Placeholder - Invisible space for alignment */
+.btn-placeholder {
+    height: 40px;
+    min-width: 100px;
+}
+
+/* Buttons */
+.button-row .btn {
+    padding: 10px 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.button-row .btn-primary {
+    background: rgba(244, 81, 30, 0.9);
+    border: 1px solid rgba(244, 81, 30, 1);
+    color: #FFFFFF;
+}
+
+.button-row .btn-primary:hover {
+    background: rgba(244, 81, 30, 1);
+    border-color: rgba(244, 81, 30, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(244, 81, 30, 0.4);
+}
+
+.button-row .btn-outline-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+}
+
+.button-row .btn-outline-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Mobile Responsive - Single Column */
+@media (max-width: 768px) {
+    .survey-card {
+        padding: 24px;
+    }
+
+    .question-number {
+        margin-bottom: 12px;
+    }
+
+    .question-text {
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+        line-height: 1.4;
+    }
+
+    /* Single column grid on mobile */
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .options-grid li {
+        gap: 10px;
+    }
+
+    /* Stack buttons on mobile */
+    .button-row {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .btn-placeholder {
+        display: none;
+    }
+
+    .button-row .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .text-answer-wrapper textarea {
+        min-height: 120px;
+        font-size: 16px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+    .survey-wrapper {
+        padding: 12px;
+    }
+
+    .survey-card {
+        padding: 20px;
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+    }
+
+    .options-grid {
+        gap: 10px;
+    }
+
+    .button-row {
+        gap: 10px;
+    }
+
+    .button-row .btn {
+        padding: 10px 16px;
+        font-size: 0.95rem;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Question - Survey Platform{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-pencil-square"></i> Edit Question</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.question_text.id_for_label }}" class="form-label">Question Text</label>
+                        {{ form.question_text }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.question_type.id_for_label }}" class="form-label">Question Type</label>
+                        {{ form.question_type }}
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        {{ form.is_required }}
+                        <label class="form-check-label" for="{{ form.is_required.id_for_label }}">
+                            This question is required
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Options for Multiple Choice -->
+        {% if question.question_type == 'multiple_choice' %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Options</h5>
+                    <button class="btn btn-sm btn-primary" id="addOptionBtn">
+                        <i class="bi bi-plus"></i> Add Option
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                {% if options %}
+                <div class="list-group list-group-flush" id="optionsList">
+                    {% for option in options %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ option.option_text }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="p-4 text-center text-muted">
+                    <i class="bi bi-inbox"></i> No options yet.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'edit_survey' survey.id %}" class="btn btn-outline-secondary w-100">
+            Back to Survey
+        </a>
+    </div>
+</div>
+
+<script>
+document.getElementById('addOptionBtn').addEventListener('click', function() {
+    const optionText = prompt('Enter option text:');
+    if (optionText) {
+        fetch(`{% url 'add_question_option' question.id %}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: `option_text=${encodeURIComponent(optionText)}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

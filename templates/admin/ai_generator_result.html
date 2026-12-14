@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Generated Survey - Survey Platform{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-stars"></i> Review Generated Survey</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <div class="mb-4">
+                    <label for="surveyTitle" class="form-label">Survey Title</label>
+                    <input type="text" class="form-control" id="surveyTitle" value="{{ topic }} Survey" placeholder="Survey Title">
+                </div>
+
+                <div class="mb-4">
+                    <label for="surveyDesc" class="form-label">Description</label>
+                    <textarea class="form-control" id="surveyDesc" rows="3" placeholder="Survey Description">Share your valuable feedback on {{ topic }}</textarea>
+                </div>
+
+                <h5 class="mt-5 mb-3">Generated Questions</h5>
+                <div id="questionsList">
+                    {% for question in generated_questions %}
+                    <div class="card mb-3 question-item" data-index="{{ forloop.counter0 }}">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>Q{{ forloop.counter }}. {{ question.question_text }}</strong>
+                                <small class="badge bg-info">{{ question.question_type|title }}</small>
+                            </div>
+                            {% if question.options %}
+                            <div class="ms-3">
+                                {% for option in question.options %}
+                                <small class="d-block">• {{ option }}</small>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Summary</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">
+                    <strong>Total Questions:</strong> {{ generated_questions|length }}
+                </p>
+
+                <div class="mb-4">
+                    <small class="text-muted">
+                        <strong>Topic:</strong> {{ topic }}<br>
+                        <strong>Generated:</strong> Just now
+                    </small>
+                </div>
+
+                <button class="btn btn-success w-100 mb-2" onclick="saveSurvey()">
+                    <i class="bi bi-check-circle"></i> Save & Publish
+                </button>
+                <a href="{% url 'ai_generator' %}" class="btn btn-outline-secondary w-100">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function saveSurvey() {
+    const title = document.getElementById('surveyTitle').value;
+    const description = document.getElementById('surveyDesc').value;
+    const questions = [];
+
+    document.querySelectorAll('.question-item').forEach(item => {
+        const index = item.getAttribute('data-index');
+        const questionText = item.querySelector('strong').textContent.replace(/^Q\d+\.\s/, '');
+        const questionType = item.querySelector('.badge').textContent.toLowerCase().replace('rating', 'rating').replace('multiple choice', 'multiple_choice');
+
+        questions.push({
+            question_text: questionText,
+            question_type: questionType === 'rating' ? 'rating' : (questionType === 'multiple_choice' ? 'multiple_choice' : 'text'),
+            options: Array.from(item.querySelectorAll('small.d-block')).map(el => el.textContent.replace('• ', ''))
+        });
+    });
+
+    fetch('{% url "save_ai_survey" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify({
+            title: title,
+            description: description,
+            questions: questions
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            window.location.href = `/surveys/admin/survey/${data.survey_id}/edit/`;
+        }
+    });
+}
+</script>
+{% endblock %}

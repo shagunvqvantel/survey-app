@@ -1,0 +1,298 @@
+{% extends 'base.html' %}
+
+{% block title %}Survey Results - Survey Platform{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-graph-up"></i> {{ survey.title }} - Results</h2>
+
+<!-- Navigation Tabs -->
+<ul class="nav nav-tabs mb-4" role="tablist">
+    <li class="nav-item">
+        <a class="nav-link {% if tab == 'overview' %}active{% endif %}" href="?tab=overview">
+            <i class="bi bi-graph-up"></i> Overview
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if tab == 'question_analytics' %}active{% endif %}" href="?tab=question_analytics">
+            <i class="bi bi-bar-chart"></i> Question Analytics
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if tab == 'sentiment' %}active{% endif %}" href="?tab=sentiment">
+            <i class="bi bi-emoji-smile"></i> Sentiment Analysis
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if tab == 'open_text' %}active{% endif %}" href="?tab=open_text">
+            <i class="bi bi-chat-left-text"></i> Open Text
+        </a>
+    </li>
+</ul>
+
+<!-- Tab Content -->
+<div class="tab-content">
+    <!-- Overview Tab -->
+    {% if tab == 'overview' %}
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Total Responses</h6>
+                    <h2 class="mb-0">{{ total_responses }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Completion Rate</h6>
+                    <h2 class="mb-0">{{ completion_rate|floatformat:1 }}%</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Positive</h6>
+                    <h2 class="mb-0" style="color: #10B981;">{{ sentiments|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Status</h6>
+                    <h6 class="mb-0">
+                        {% if survey.status == 'active' %}
+                        <span class="badge bg-success">Active</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Closed</span>
+                        {% endif %}
+                    </h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Sentiment Analysis</h5>
+                {% if survey.status == 'active' %}
+                <a href="{% url 'run_sentiment_analysis' survey.id %}" class="btn btn-sm btn-primary">
+                    <i class="bi bi-stars"></i> Run Analysis
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card-body">
+            {% if sentiments %}
+            <div class="row">
+                {% for item in sentiments %}
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">
+                                {% if item.sentiment == 'positive' %}
+                                <span class="badge bg-success" style="font-size: 0.9rem;">Positive</span>
+                                {% elif item.sentiment == 'negative' %}
+                                <span class="badge bg-danger" style="font-size: 0.9rem;">Negative</span>
+                                {% elif item.sentiment == 'neutral' %}
+                                <span class="badge bg-warning" style="font-size: 0.9rem;">Neutral</span>
+                                {% else %}
+                                <span class="badge bg-info" style="font-size: 0.9rem;">{{ item.sentiment }}</span>
+                                {% endif %}
+                            </h6>
+                            <h2 class="mb-0">{{ item.count }}</h2>
+                            <small class="text-muted">Response{{ item.count|pluralize }}</small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted">
+                No sentiment analysis completed yet. 
+                {% if survey.status == 'active' %}
+                Click "Run Analysis" to analyze text responses.
+                {% endif %}
+            </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Question Analytics Tab -->
+    {% elif tab == 'question_analytics' %}
+    <div class="card">
+        <div class="card-body">
+            {% if questions_data %}
+            {% for item in questions_data %}
+            <div class="mb-5">
+                <h6>{{ item.question.question_text }}</h6>
+                <small class="text-muted">Type: {{ item.question.get_question_type_display }}</small>
+                <div class="mt-3">
+                    <p class="text-muted">Total responses: {{ item.answers.count }}</p>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="text-muted">No responses yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Sentiment Analysis Tab -->
+    {% elif tab == 'sentiment' %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Survey-wide Summary</h5>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Summarizes completed survey responses using the local AI model. It may omit or misrepresent details; review it against the answers.</p>
+            {% if survey_summary %}
+            {% if summary_stale %}
+            <p><strong>Responses have changed since this summary was generated. Generate it again to include the latest answers.</strong></p>
+            {% endif %}
+            <p>{{ survey_summary.text }}</p>
+            <p class="text-muted"><small>Based on {{ survey_summary.completed_responses }} completed response{{ survey_summary.completed_responses|pluralize }}. Generated {{ survey_summary.generated_at }}.</small></p>
+            {% else %}
+            <p class="text-muted">No survey-wide summary has been generated yet.</p>
+            {% endif %}
+            <form method="post" action="{% url 'generate_survey_summary' survey.id %}" onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Generating summary...';">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Generate Summary</button>
+            </form>
+            <small class="text-muted">This can take several minutes for larger surveys. Ollama must be running locally.</small>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Sentiment Analysis Results</h5>
+                {% if survey.status == 'active' %}
+                <a href="{% url 'run_sentiment_analysis' survey.id %}" class="btn btn-sm btn-primary">
+                    <i class="bi bi-stars"></i> Run Analysis
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card-body">
+            {% if sentiments %}
+            <div class="row mb-4">
+                {% for item in sentiments %}
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">
+                                {% if item.sentiment == 'positive' %}
+                                <span class="badge bg-success" style="font-size: 0.9rem;">Positive</span>
+                                {% elif item.sentiment == 'negative' %}
+                                <span class="badge bg-danger" style="font-size: 0.9rem;">Negative</span>
+                                {% elif item.sentiment == 'neutral' %}
+                                <span class="badge bg-warning" style="font-size: 0.9rem;">Neutral</span>
+                                {% else %}
+                                <span class="badge bg-info" style="font-size: 0.9rem;">{{ item.sentiment }}</span>
+                                {% endif %}
+                            </h6>
+                            <h2 class="mb-0">{{ item.count }}</h2>
+                            <small class="text-muted">Response{{ item.count|pluralize }}</small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0">Sentiment Details</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Sentiment</th>
+                                    <th>Count</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in sentiments %}
+                                <tr>
+                                    <td>
+                                        {% if item.sentiment == 'positive' %}
+                                        <span class="badge bg-success">Positive</span>
+                                        {% elif item.sentiment == 'negative' %}
+                                        <span class="badge bg-danger">Negative</span>
+                                        {% elif item.sentiment == 'neutral' %}
+                                        <span class="badge bg-warning">Neutral</span>
+                                        {% else %}
+                                        <span class="badge bg-info">{{ item.sentiment }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td><strong>{{ item.count }}</strong></td>
+                                    <td>
+                                        {% widthratio item.count total_responses 100 %}%
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-4">
+                <i class="bi bi-emoji-expressionless" style="font-size: 2rem;"></i><br>
+                No sentiment analysis completed yet. 
+                {% if survey.status == 'active' %}
+                <a href="{% url 'run_sentiment_analysis' survey.id %}" class="btn btn-sm btn-primary mt-2">
+                    <i class="bi bi-stars"></i> Run Analysis Now
+                </a>
+                {% endif %}
+            </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Open Text Tab -->
+    {% elif tab == 'open_text' %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Text Responses by Sentiment</h5>
+        </div>
+        <div class="card-body">
+            {% if text_answers %}
+            {% for answer in text_answers %}
+            <div class="mb-4 pb-3 border-bottom">
+                <div class="d-flex justify-content-between mb-2">
+                    <small class="text-muted">
+                        Q: {{ answer.question.question_text }}
+                    </small>
+                    {% if answer.response.sentiment %}
+                    <span class="badge 
+                        {% if answer.response.sentiment.sentiment == 'positive' %}bg-success
+                        {% elif answer.response.sentiment.sentiment == 'negative' %}bg-danger
+                        {% else %}bg-warning{% endif %}">
+                        {{ answer.response.sentiment.get_sentiment_display }}
+                    </span>
+                    {% endif %}
+                </div>
+                <p>{{ answer.answer_text }}</p>
+                <small class="text-muted">By: {{ answer.response.user.email }} - {{ answer.created_at|date:"M d, Y" }}</small>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="text-muted">No text responses yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+{% endblock %}

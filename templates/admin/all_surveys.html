@@ -1,0 +1,423 @@
+{% extends 'base.html' %}
+
+{% block title %}All Surveys - Survey Platform{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-page {
+        background: var(--hero-gradient);
+        background-attachment: fixed;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .admin-page .main-content {
+        background: transparent;
+        padding: 24px 32px 32px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .page-header {
+        margin-bottom: 24px;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 2rem;
+    }
+
+    /* Analytics Cards */
+    .analytics-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .analytics-card {
+        background: rgba(15, 18, 24, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 16px;
+        padding: 16px 18px;
+        backdrop-filter: blur(24px) saturate(140%);
+        -webkit-backdrop-filter: blur(24px) saturate(140%);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+
+    .analytics-card:hover {
+        background: rgba(15, 18, 24, 0.52);
+        border-color: rgba(244, 81, 30, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4);
+    }
+
+    .analytics-card-label {
+        display: block;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .analytics-card-value {
+        background: linear-gradient(135deg, #F4511E 0%, #FF7043 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* Surveys Table Styling */
+    .surveys-container {
+        background: rgba(15, 18, 24, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 16px;
+        overflow: hidden;
+        backdrop-filter: blur(24px) saturate(140%);
+        -webkit-backdrop-filter: blur(24px) saturate(140%);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .surveys-header {
+        background-color: #2D3748;
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .surveys-header h5 {
+        color: #FFFFFF;
+        margin: 0;
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    .surveys-header .btn-create {
+        background: rgba(244, 81, 30, 0.9);
+        border: 1px solid rgba(244, 81, 30, 1);
+        color: #FFFFFF;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .surveys-header .btn-create:hover {
+        background: rgba(244, 81, 30, 1);
+        box-shadow: 0 8px 20px rgba(244, 81, 30, 0.4);
+        transform: translateY(-2px);
+        color: #FFFFFF;
+    }
+
+    .surveys-list {
+        flex: 1;
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    .survey-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, rgba(244, 81, 30, 0.04) 0%, rgba(255, 112, 67, 0.04) 100%);
+    }
+
+    .survey-row:last-child {
+        border-bottom: none;
+    }
+
+    .survey-row:hover {
+        background: linear-gradient(135deg, rgba(244, 81, 30, 0.08) 0%, rgba(255, 112, 67, 0.08) 100%);
+        padding-left: 24px;
+    }
+
+    .survey-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .survey-title {
+        color: #FFFFFF;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .survey-meta {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.8rem;
+        display: flex;
+        gap: 16px;
+    }
+
+    .survey-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .survey-status {
+        flex-shrink: 0;
+    }
+
+    .survey-status .badge {
+        padding: 4px 10px;
+        font-weight: 600;
+        font-size: 0.65rem;
+        border-radius: 4px;
+    }
+
+    .survey-status .badge.bg-success {
+        background: rgba(52, 211, 153, 0.9) !important;
+        color: #FFFFFF;
+    }
+
+    .survey-status .badge.bg-warning {
+        background: rgba(251, 191, 36, 0.9) !important;
+        color: #000000;
+    }
+
+    .survey-status .badge.bg-secondary {
+        background: rgba(107, 114, 128, 0.9) !important;
+        color: #FFFFFF;
+    }
+
+    .survey-actions {
+        flex-shrink: 0;
+        display: flex;
+        gap: 6px;
+    }
+
+    .survey-actions .btn-action {
+        background: rgba(244, 81, 30, 0.8);
+        border: 1px solid rgba(244, 81, 30, 0.9);
+        color: #FFFFFF;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+
+    .survey-actions .btn-action:hover {
+        background: rgba(244, 81, 30, 1);
+        box-shadow: 0 4px 12px rgba(244, 81, 30, 0.3);
+    }
+
+    .surveys-empty {
+        padding: 40px 20px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.72);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .surveys-empty i {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+        opacity: 0.6;
+    }
+
+    .surveys-empty p {
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 1200px) {
+        .admin-page .main-content {
+            padding: 20px 24px 24px;
+        }
+
+        .analytics-row {
+            gap: 10px;
+        }
+
+        .analytics-card {
+            padding: 12px 14px;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .admin-page .main-content {
+            padding: 20px 20px 24px;
+        }
+
+        .analytics-row {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .analytics-card-value {
+            font-size: 1.5rem;
+        }
+
+        .page-header {
+            font-size: 1.5rem;
+        }
+
+        .survey-row {
+            flex-wrap: wrap;
+        }
+
+        .survey-actions {
+            width: 100%;
+            margin-top: 8px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .admin-page .main-content {
+            padding: 16px 12px 20px;
+        }
+
+        .analytics-row {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .analytics-card {
+            padding: 10px 12px;
+        }
+
+        .analytics-card-label {
+            font-size: 0.65rem;
+            margin-bottom: 6px;
+        }
+
+        .analytics-card-value {
+            font-size: 1.3rem;
+        }
+
+        .page-header {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .survey-row {
+            gap: 12px;
+            padding: 10px 12px;
+        }
+
+        .survey-title {
+            font-size: 0.85rem;
+        }
+
+        .survey-meta {
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<h2 class="page-header"><i class="bi bi-list-check"></i> All Surveys</h2>
+
+<!-- Analytics Cards -->
+<div class="analytics-row">
+    <div class="analytics-card">
+        <span class="analytics-card-label">Total Surveys</span>
+        <h2 class="analytics-card-value">{{ total_surveys }}</h2>
+    </div>
+    <div class="analytics-card">
+        <span class="analytics-card-label">Active Surveys</span>
+        <h2 class="analytics-card-value">{{ active_surveys }}</h2>
+    </div>
+    <div class="analytics-card">
+        <span class="analytics-card-label">Total Responses</span>
+        <h2 class="analytics-card-value">{{ total_responses }}</h2>
+    </div>
+    <div class="analytics-card">
+        <span class="analytics-card-label">Total Surveys</span>
+        <h2 class="analytics-card-value">{{ surveys|length }}</h2>
+    </div>
+</div>
+
+<!-- Surveys List -->
+<div class="surveys-container">
+    <div class="surveys-header">
+        <h5><i class="bi bi-list-ul"></i> Survey List</h5>
+        <a href="{% url 'create_survey' %}" class="btn-create">
+            <i class="bi bi-plus-circle"></i> New Survey
+        </a>
+    </div>
+    <div class="surveys-list">
+        {% if surveys %}
+            {% for survey in surveys %}
+            <div class="survey-row">
+                <div class="survey-info">
+                    <div class="survey-title">{{ survey.title }}</div>
+                    <div class="survey-meta">
+                        <div class="survey-meta-item">
+                            <i class="bi bi-calendar-event" style="font-size: 0.75rem;"></i>
+                            <span>{{ survey.created_date|date:"M d, Y" }}</span>
+                        </div>
+                        <div class="survey-meta-item">
+                            <i class="bi bi-chat-dots" style="font-size: 0.75rem;"></i>
+                            <span>{{ survey.total_responses }} responses</span>
+                        </div>
+                        <div class="survey-meta-item">
+                            <i class="bi bi-question-circle" style="font-size: 0.75rem;"></i>
+                            <span>{{ survey.total_questions }} questions</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="survey-status">
+                    {% if survey.status == 'active' %}
+                    <span class="badge bg-success">Active</span>
+                    {% elif survey.status == 'draft' %}
+                    <span class="badge bg-warning">Draft</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Closed</span>
+                    {% endif %}
+                </div>
+                <div class="survey-actions">
+                    <a href="{% url 'edit_survey' survey.id %}" class="btn-action">Edit</a>
+                    <a href="{% url 'survey_results' survey.id %}" class="btn-action">Results</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="surveys-empty">
+            <i class="bi bi-inbox"></i>
+            <p>No surveys yet. <a href="{% url 'create_survey' %}" style="color: #F4511E; font-weight: 600;">Create one</a></p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

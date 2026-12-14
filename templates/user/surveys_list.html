@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Surveys - Survey Platform{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-clipboard-check"></i> Available Surveys</h2>
+
+{% if active_surveys %}
+<div class="row">
+    {% for survey in active_surveys %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ survey.title }}</h5>
+                <p class="card-text text-muted">{{ survey.description|truncatewords:20 }}</p>
+                <div class="mb-3">
+                    <small class="text-muted">
+                        <i class="bi bi-question-circle"></i> {{ survey.total_questions }} Questions
+                    </small>
+                </div>
+                {% if survey.id in user_responses %}
+                <span class="badge bg-success mb-3"><i class="bi bi-check-circle"></i> Completed</span>
+                {% else %}
+                <a href="{% url 'survey_introduction' survey.id %}" class="btn btn-primary w-100">
+                    <i class="bi bi-arrow-right"></i> Take Survey
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> No active surveys available at this time.
+</div>
+{% endif %}
+{% endblock %}

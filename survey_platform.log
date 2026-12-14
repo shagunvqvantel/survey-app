@@ -1,0 +1,390 @@
+INFO 2026-12-10 15:46:27,117 autoreload 10924 6664 Watching for file changes with StatReloader
+WARNING 2026-12-10 15:46:41,365 log 10924 30300 Not Found: /favicon.ico
+INFO 2026-12-10 15:49:17,832 views 10924 30300 User logged in: testuser@example.com
+INFO 2026-12-10 15:49:24,662 views 10924 30300 User logged out: testuser@example.com
+INFO 2026-12-10 15:49:58,549 views 10924 30300 User logged in: admin@example.com
+INFO 2026-12-10 15:50:05,466 views 10924 30300 User logged out: admin@example.com
+INFO 2026-12-10 15:50:15,328 views 10924 30300 User logged in: admin@example.com
+INFO 2026-12-10 15:51:02,522 views 10924 30300 User logged out: admin@example.com
+INFO 2026-12-10 15:59:09,095 views 10924 4564 User logged in: admin@example.com
+WARNING 2026-12-10 16:01:32,711 log 10924 4564 Not Found: /admin/dashboard/
+WARNING 2026-12-10 16:01:34,494 log 10924 4564 Not Found: /admin/dashboard/
+WARNING 2026-12-10 16:01:41,569 log 10924 4564 Not Found: /user
+WARNING 2026-12-10 16:01:47,900 log 10924 4564 Not Found: /admin/dashboard/
+WARNING 2026-12-10 16:03:34,528 log 10924 4564 Not Found: /admin/dashboard/
+WARNING 2026-12-10 16:04:47,420 log 10924 4564 Not Found: /accounts
+WARNING 2026-12-10 16:05:48,490 log 10924 4564 Not Found: /admin/dashboard/
+INFO 2026-12-10 16:06:32,643 autoreload 27224 20716 Watching for file changes with StatReloader
+WARNING 2026-12-10 16:07:31,337 log 27224 4516 Not Found: /admin/dashboard/
+INFO 2026-12-10 16:08:09,878 autoreload 27224 20716 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 16:08:11,451 autoreload 7708 3908 Watching for file changes with StatReloader
+INFO 2026-12-10 16:08:12,928 autoreload 7708 3908 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 16:08:14,437 autoreload 26408 28480 Watching for file changes with StatReloader
+INFO 2026-12-10 16:08:16,958 autoreload 26408 28480 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\views.py changed, reloading.
+INFO 2026-12-10 16:08:18,328 autoreload 30216 7512 Watching for file changes with StatReloader
+INFO 2026-12-10 16:08:21,863 autoreload 30216 7512 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\views.py changed, reloading.
+INFO 2026-12-10 16:08:23,341 autoreload 29040 11316 Watching for file changes with StatReloader
+INFO 2026-12-10 16:08:24,882 autoreload 29040 11316 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\views.py changed, reloading.
+INFO 2026-12-10 16:08:26,364 autoreload 29744 24328 Watching for file changes with StatReloader
+WARNING 2026-12-10 16:09:01,473 log 29744 6732 Not Found: /accounts/
+INFO 2026-12-10 16:10:09,773 views 29744 6732 User logged out: admin@example.com
+INFO 2026-12-10 16:19:28,454 views 29744 22780 User logged in: admin@example.com
+WARNING 2026-12-10 16:19:35,507 log 29744 22780 Not Found: /admin/create/
+INFO 2026-12-10 16:20:25,560 autoreload 29744 24328 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\survey_platform\urls.py changed, reloading.
+INFO 2026-12-10 16:20:26,995 autoreload 7952 32264 Watching for file changes with StatReloader
+INFO 2026-12-10 16:20:30,496 autoreload 7952 32264 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\survey_platform\urls.py changed, reloading.
+INFO 2026-12-10 16:20:31,998 autoreload 31456 10436 Watching for file changes with StatReloader
+INFO 2026-12-10 16:20:40,627 autoreload 31456 10436 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\urls.py changed, reloading.
+INFO 2026-12-10 16:20:41,666 autoreload 24876 24520 Watching for file changes with StatReloader
+WARNING 2026-12-10 16:21:30,028 log 24876 24276 Not Found: /admin/create/
+INFO 2026-12-10 16:21:53,172 views 24876 24276 User logged out: admin@example.com
+INFO 2026-12-10 16:22:40,115 views 24876 24276 User logged in: testuser@example.com
+INFO 2026-12-10 16:27:27,187 autoreload 24876 24520 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\forms.py changed, reloading.
+INFO 2026-12-10 16:27:28,359 autoreload 31480 12912 Watching for file changes with StatReloader
+INFO 2026-12-10 16:27:42,693 autoreload 18960 5388 Watching for file changes with StatReloader
+INFO 2026-12-10 16:33:03,215 autoreload 18960 5388 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\urls.py changed, reloading.
+INFO 2026-12-10 16:33:04,185 autoreload 3708 24368 Watching for file changes with StatReloader
+INFO 2026-12-10 16:33:10,483 autoreload 3708 24368 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 16:33:11,389 autoreload 31820 32648 Watching for file changes with StatReloader
+INFO 2026-12-10 16:34:00,131 autoreload 31820 32648 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 16:34:01,042 autoreload 4364 22260 Watching for file changes with StatReloader
+INFO 2026-12-10 16:35:13,914 views 4364 15708 User logged out: testuser@example.com
+ERROR 2026-12-10 16:39:51,433 log 4364 15708 Internal Server Error: /accounts/signup/
+Traceback (most recent call last):
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 359, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: accounts_userprofile.user_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\views.py", line 20, in signup_view
+    user = form.save()
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py", line 55, in save
+    UserProfile.objects.create(user=user, role='user')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\query.py", line 752, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\base.py", line 904, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\base.py", line 996, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\base.py", line 1201, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, insert_fields, returning_fields, raw
+    )
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\base.py", line 1253, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\query.py", line 2166, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1959, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\utils.py", line 94, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 359, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: accounts_userprofile.user_id
+INFO 2026-12-10 16:40:28,457 autoreload 4364 22260 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-10 16:40:29,443 autoreload 1272 9884 Watching for file changes with StatReloader
+INFO 2026-12-10 16:41:58,302 views 1272 9936 New user registered: shagun.verma@rest.com
+INFO 2026-12-10 16:42:00,636 views 1272 9936 User logged in: testuser@example.com
+INFO 2026-12-10 16:42:11,487 views 1272 9936 User logged out: testuser@example.com
+INFO 2026-12-10 16:42:31,252 views 1272 9936 User logged in: shagun.verma@rest.com
+INFO 2026-12-10 16:47:59,332 autoreload 1272 9884 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\survey_platform\urls.py changed, reloading.
+INFO 2026-12-10 16:48:00,303 autoreload 29028 28888 Watching for file changes with StatReloader
+INFO 2026-12-10 16:48:36,992 autoreload 29028 28888 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 16:48:37,957 autoreload 31284 22448 Watching for file changes with StatReloader
+INFO 2026-12-10 16:48:47,474 autoreload 8584 7320 Watching for file changes with StatReloader
+INFO 2026-12-10 17:04:05,762 autoreload 8584 7320 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\models.py changed, reloading.
+INFO 2026-12-10 17:04:05,978 autoreload 31284 22448 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\models.py changed, reloading.
+INFO 2026-12-10 17:04:07,090 autoreload 23316 25020 Watching for file changes with StatReloader
+INFO 2026-12-10 17:04:10,627 autoreload 23316 25020 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\forms.py changed, reloading.
+INFO 2026-12-10 17:04:11,844 autoreload 3652 27940 Watching for file changes with StatReloader
+INFO 2026-12-10 17:04:17,453 autoreload 3652 27940 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 17:04:18,557 autoreload 17436 22248 Watching for file changes with StatReloader
+INFO 2026-12-10 17:04:26,208 autoreload 17436 22248 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 17:04:27,544 autoreload 25276 20972 Watching for file changes with StatReloader
+INFO 2026-12-10 17:05:01,661 autoreload 25276 20972 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\admin.py changed, reloading.
+INFO 2026-12-10 17:05:02,868 autoreload 812 2468 Watching for file changes with StatReloader
+INFO 2026-12-10 17:05:04,406 autoreload 812 2468 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\admin.py changed, reloading.
+INFO 2026-12-10 17:05:05,702 autoreload 1000 6408 Watching for file changes with StatReloader
+INFO 2026-12-10 17:05:15,648 autoreload 13900 30352 Watching for file changes with StatReloader
+INFO 2026-12-10 17:05:27,358 autoreload 32644 2464 Watching for file changes with StatReloader
+ERROR 2026-12-10 17:07:08,130 log 1000 9272 Internal Server Error: /surveys/survey/6/take/
+Traceback (most recent call last):
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 60, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py", line 521, in take_survey_view
+    return redirect('take_survey', survey_id=survey.id, question_num=question_num + 1)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\shortcuts.py", line 60, in redirect
+    resolve_url(to, *args, **kwargs),
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\shortcuts.py", line 201, in resolve_url
+    return reverse(to, args=args, kwargs=kwargs)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'take_survey' with keyword arguments '{'survey_id': 6, 'question_num': 2}' not found. 1 pattern(s) tried: ['surveys/survey/(?P<survey_id>[0-9]+)/take/\\Z']
+INFO 2026-12-10 17:08:25,039 autoreload 13900 30352 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 17:08:25,326 autoreload 1000 6408 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 17:08:25,519 autoreload 32644 2464 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 17:08:26,633 autoreload 4480 30520 Watching for file changes with StatReloader
+INFO 2026-12-10 17:08:26,677 autoreload 28952 1012 Watching for file changes with StatReloader
+INFO 2026-12-10 17:08:27,027 autoreload 24344 29748 Watching for file changes with StatReloader
+INFO 2026-12-10 17:10:46,103 views 4480 7360 Survey submitted by shagun.verma@rest.com: 6
+INFO 2026-12-10 17:11:31,983 autoreload 4480 30520 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\forms.py changed, reloading.
+INFO 2026-12-10 17:11:32,396 autoreload 28952 1012 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\forms.py changed, reloading.
+INFO 2026-12-10 17:11:32,695 autoreload 24344 29748 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\forms.py changed, reloading.
+INFO 2026-12-10 17:11:33,426 autoreload 8920 18112 Watching for file changes with StatReloader
+INFO 2026-12-10 17:11:34,018 autoreload 28932 30628 Watching for file changes with StatReloader
+INFO 2026-12-10 17:11:34,288 autoreload 3556 6008 Watching for file changes with StatReloader
+INFO 2026-12-10 17:13:33,689 views 8920 31708 Survey submitted by shagun.verma@rest.com: 5
+INFO 2026-12-10 17:17:18,059 views 8920 31708 Survey submitted by shagun.verma@rest.com: 4
+INFO 2026-12-10 17:17:58,142 views 8920 31708 User logged out: shagun.verma@rest.com
+INFO 2026-12-10 17:18:08,220 views 8920 31708 User logged in: admin@example.com
+WARNING 2026-12-10 17:20:23,364 log 8920 31708 Not Found: /admin/survey/6/results/
+INFO 2026-12-10 17:23:39,799 autoreload 3556 6008 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\survey_platform\urls.py changed, reloading.
+INFO 2026-12-10 17:23:40,457 autoreload 8920 18112 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\survey_platform\urls.py changed, reloading.
+INFO 2026-12-10 17:23:40,647 autoreload 28932 30628 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\survey_platform\urls.py changed, reloading.
+INFO 2026-12-10 17:23:42,083 autoreload 24804 31892 Watching for file changes with StatReloader
+INFO 2026-12-10 17:23:42,426 autoreload 28912 16380 Watching for file changes with StatReloader
+INFO 2026-12-10 17:23:42,486 autoreload 28696 31660 Watching for file changes with StatReloader
+INFO 2026-12-10 17:25:13,601 views 28912 17540 Sentiment analysis run on survey: 6, 1 responses analyzed
+INFO 2026-12-10 17:26:26,852 views 28912 17540 Sentiment analysis run on survey: 6, 0 responses analyzed
+INFO 2026-12-10 17:28:55,700 autoreload 24804 31892 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 17:28:55,713 autoreload 28912 16380 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 17:28:55,764 autoreload 28696 31660 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-10 17:28:57,635 autoreload 16476 28332 Watching for file changes with StatReloader
+INFO 2026-12-10 17:28:57,636 autoreload 25316 31344 Watching for file changes with StatReloader
+INFO 2026-12-10 17:28:57,771 autoreload 22096 6672 Watching for file changes with StatReloader
+INFO 2026-12-10 17:31:05,847 views 16476 1208 Sentiment analysis run on survey: 6, 0 responses analyzed
+INFO 2026-12-11 12:02:36,871 egm_service 7536 13428 Generated 12 survey questions for topic: Customer Satisfaction
+INFO 2026-12-11 12:33:15,680 autoreload 11396 22880 Watching for file changes with StatReloader
+INFO 2026-12-11 12:34:09,648 views 16476 20592 User logged out: admin@example.com
+INFO 2026-12-11 12:35:18,735 views 16476 20592 User logged in: admin@example.com
+INFO 2026-12-11 12:42:58,980 views 16476 33376 User logged out: admin@example.com
+INFO 2026-12-11 12:49:01,711 views 16476 12620 User logged in: admin@example.com
+INFO 2026-12-11 13:01:43,017 views 16476 5844 Survey created: 7 by admin@example.com
+INFO 2026-12-11 14:21:06,504 views 16476 31864 Survey updated: 7
+INFO 2026-12-11 14:21:44,933 egm_service 16476 31864 Generated 12 survey questions for topic: Employee Engagement & Work Environment Survey
+INFO 2026-12-11 14:21:54,769 views 16476 31864 AI Survey created: 8 by admin@example.com
+INFO 2026-12-11 14:22:03,704 views 16476 31864 Survey published: 8
+INFO 2026-12-11 14:22:13,448 views 16476 31864 User logged out: admin@example.com
+INFO 2026-12-11 14:22:20,348 views 16476 31864 User logged in: shagun.verma@rest.com
+INFO 2026-12-11 14:43:20,821 views 16476 3648 User logged out: shagun.verma@rest.com
+INFO 2026-12-11 14:43:29,135 views 16476 3648 User logged in: admin@example.com
+INFO 2026-12-11 14:53:29,897 views 16476 10072 User logged out: admin@example.com
+INFO 2026-12-11 14:53:41,652 views 16476 10072 User logged in: shagun.verma@rest.com
+INFO 2026-12-11 14:54:58,770 views 16476 10072 User logged out: shagun.verma@rest.com
+INFO 2026-12-11 14:58:47,657 views 16476 10072 User logged in: shagun.verma@rest.com
+INFO 2026-12-11 14:59:01,467 views 16476 10072 User logged out: shagun.verma@rest.com
+INFO 2026-12-11 14:59:10,173 views 16476 10072 User logged in: admin@example.com
+INFO 2026-12-11 15:26:57,859 views 16476 32696 Survey updated: 7
+INFO 2026-12-11 15:36:29,393 views 16476 28468 Sentiment analysis run on survey: 5, 1 responses analyzed
+INFO 2026-12-11 15:41:11,251 views 16476 28468 User logged out: admin@example.com
+INFO 2026-12-11 15:41:59,698 views 16476 28468 User logged in: admin@example.com
+INFO 2026-12-11 15:44:24,475 egm_service 16476 28468 Generated 12 survey questions for topic: Employee Engagement & Work Environment Survey
+INFO 2026-12-11 15:44:38,013 views 16476 28468 AI Survey created: 9 by admin@example.com
+INFO 2026-12-11 15:44:46,839 views 16476 28468 Survey published: 9
+INFO 2026-12-11 15:46:37,841 views 16476 28468 User logged out: admin@example.com
+INFO 2026-12-11 15:46:44,808 views 16476 28468 User logged in: shagun.verma@rest.com
+INFO 2026-12-11 15:47:04,145 views 16476 28468 User logged out: shagun.verma@rest.com
+INFO 2026-12-11 15:47:33,673 views 16476 28468 User logged in: shagun.verma@rest.com
+INFO 2026-12-11 16:15:10,977 autoreload 22096 6672 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-11 16:15:10,985 autoreload 11396 22880 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\survey_platform\urls.py changed, reloading.
+INFO 2026-12-11 16:15:11,520 autoreload 16476 28332 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\survey_platform\urls.py changed, reloading.
+INFO 2026-12-11 16:15:11,764 autoreload 25316 31344 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\models.py changed, reloading.
+INFO 2026-12-11 16:15:13,618 autoreload 34956 33020 Watching for file changes with StatReloader
+INFO 2026-12-11 16:15:13,636 autoreload 10396 7992 Watching for file changes with StatReloader
+INFO 2026-12-11 16:15:13,766 autoreload 33692 25144 Watching for file changes with StatReloader
+INFO 2026-12-11 16:15:13,803 autoreload 16368 30680 Watching for file changes with StatReloader
+INFO 2026-12-11 16:15:48,937 autoreload 33692 25144 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-11 16:15:48,980 autoreload 16368 30680 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-11 16:15:49,020 autoreload 34956 33020 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:15:49,029 autoreload 10396 7992 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:15:50,879 autoreload 29852 10440 Watching for file changes with StatReloader
+INFO 2026-12-11 16:15:50,893 autoreload 3064 19464 Watching for file changes with StatReloader
+INFO 2026-12-11 16:15:51,003 autoreload 2948 32984 Watching for file changes with StatReloader
+INFO 2026-12-11 16:15:51,007 autoreload 35768 13324 Watching for file changes with StatReloader
+INFO 2026-12-11 16:17:00,924 autoreload 29852 10440 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:17:00,927 autoreload 3064 19464 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:17:01,261 autoreload 35768 13324 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:17:01,301 autoreload 2948 32984 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:17:02,954 autoreload 8768 30884 Watching for file changes with StatReloader
+INFO 2026-12-11 16:17:02,980 autoreload 29912 12492 Watching for file changes with StatReloader
+INFO 2026-12-11 16:17:03,380 autoreload 23652 15732 Watching for file changes with StatReloader
+INFO 2026-12-11 16:17:03,409 autoreload 1020 30028 Watching for file changes with StatReloader
+WARNING 2026-12-11 16:17:15,067 log 24896 5516 Not Found: /surveys/admin/survey/1/generate-summary/
+WARNING 2026-12-11 16:17:16,356 log 24896 5516 Method Not Allowed (GET): /surveys/admin/survey/1/generate-summary/
+INFO 2026-12-11 16:17:54,916 autoreload 23652 15732 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:17:54,944 autoreload 1020 30028 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:17:55,313 autoreload 8768 30884 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:17:55,337 autoreload 29912 12492 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:17:56,698 autoreload 33696 34876 Watching for file changes with StatReloader
+INFO 2026-12-11 16:17:56,699 autoreload 33132 6068 Watching for file changes with StatReloader
+INFO 2026-12-11 16:17:56,939 autoreload 30024 35084 Watching for file changes with StatReloader
+INFO 2026-12-11 16:17:56,959 autoreload 7504 28136 Watching for file changes with StatReloader
+WARNING 2026-12-11 16:18:08,104 log 17244 22772 Not Found: /surveys/admin/survey/1/generate-summary/
+WARNING 2026-12-11 16:18:09,244 log 17244 22772 Method Not Allowed (GET): /surveys/admin/survey/1/generate-summary/
+INFO 2026-12-11 16:18:53,528 autoreload 7504 28136 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:18:53,578 autoreload 33696 34876 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:18:53,609 autoreload 30024 35084 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:18:53,625 autoreload 33132 6068 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:18:55,160 autoreload 21912 35520 Watching for file changes with StatReloader
+INFO 2026-12-11 16:18:55,196 autoreload 34372 34032 Watching for file changes with StatReloader
+INFO 2026-12-11 16:18:55,266 autoreload 25048 10480 Watching for file changes with StatReloader
+INFO 2026-12-11 16:18:55,296 autoreload 10272 15368 Watching for file changes with StatReloader
+WARNING 2026-12-11 16:19:06,907 log 16356 7992 Not Found: /surveys/admin/survey/1/generate-summary/
+WARNING 2026-12-11 16:19:07,944 log 16356 7992 Method Not Allowed (GET): /surveys/admin/survey/1/generate-summary/
+INFO 2026-12-11 16:21:00,490 autoreload 25048 10480 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:21:00,580 autoreload 10272 15368 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:21:00,998 autoreload 21912 35520 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:21:01,110 autoreload 34372 34032 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:21:01,971 autoreload 4336 34516 Watching for file changes with StatReloader
+INFO 2026-12-11 16:21:02,028 autoreload 35708 34352 Watching for file changes with StatReloader
+INFO 2026-12-11 16:21:02,313 autoreload 32644 13528 Watching for file changes with StatReloader
+INFO 2026-12-11 16:21:02,435 autoreload 34156 24612 Watching for file changes with StatReloader
+INFO 2026-12-11 16:21:13,714 autoreload 4336 34516 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:21:13,752 autoreload 35708 34352 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:21:13,917 autoreload 32644 13528 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:21:14,018 autoreload 34156 24612 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\ai_engine\survey_summary.py changed, reloading.
+INFO 2026-12-11 16:21:15,165 autoreload 35720 12684 Watching for file changes with StatReloader
+INFO 2026-12-11 16:21:15,202 autoreload 24244 34164 Watching for file changes with StatReloader
+INFO 2026-12-11 16:21:15,269 autoreload 19248 3064 Watching for file changes with StatReloader
+INFO 2026-12-11 16:21:15,377 autoreload 31772 19564 Watching for file changes with StatReloader
+WARNING 2026-12-11 16:21:22,915 log 12528 1692 Not Found: /surveys/admin/survey/1/generate-summary/
+WARNING 2026-12-11 16:21:23,688 log 12528 1692 Method Not Allowed (GET): /surveys/admin/survey/1/generate-summary/
+INFO 2026-12-11 16:26:43,658 views 35720 14576 User logged out: shagun.verma@rest.com
+INFO 2026-12-11 16:26:54,039 views 35720 14576 User logged in: admin@example.com
+INFO 2026-12-11 16:27:19,866 views 35720 14576 Sentiment analysis run on survey: 5, 0 responses analyzed
+INFO 2026-12-11 17:12:43,168 views 35720 35216 Sentiment analysis run on survey: 5, 0 responses analyzed
+INFO 2026-12-11 17:12:46,196 views 35720 35216 Sentiment analysis run on survey: 5, 0 responses analyzed
+WARNING 2026-12-11 17:20:01,529 log 30512 34920 Not Found: /surveys/admin/survey/1/generate-summary/
+WARNING 2026-12-11 17:20:02,288 log 30512 34920 Method Not Allowed (GET): /surveys/admin/survey/1/generate-summary/
+WARNING 2026-12-11 17:20:09,506 log 16368 33884 Not Found: /favicon.ico
+WARNING 2026-12-11 17:21:09,463 log 14524 32392 Not Found: /surveys/admin/survey/1/generate-summary/
+WARNING 2026-12-11 17:21:10,210 log 14524 32392 Method Not Allowed (GET): /surveys/admin/survey/1/generate-summary/
+INFO 2026-12-11 17:22:04,899 views 35720 24580 User logged out: admin@example.com
+INFO 2026-12-11 17:25:09,594 views 27920 20888 User logged out: 
+INFO 2026-12-11 17:31:50,567 autoreload 24244 34164 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:31:50,775 autoreload 19248 3064 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:31:50,982 autoreload 31772 19564 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:31:51,088 autoreload 35720 12684 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:31:52,654 autoreload 19352 30488 Watching for file changes with StatReloader
+INFO 2026-12-11 17:31:52,703 autoreload 33152 29128 Watching for file changes with StatReloader
+INFO 2026-12-11 17:31:52,808 autoreload 31072 12468 Watching for file changes with StatReloader
+INFO 2026-12-11 17:31:52,981 autoreload 15700 31312 Watching for file changes with StatReloader
+INFO 2026-12-11 17:32:09,519 views 1020 18856 New user registered: sample@example.com
+INFO 2026-12-11 17:32:09,980 views 1020 18856 User logged in: sample@example.com
+INFO 2026-12-11 17:32:10,830 views 1020 18856 User logged out: 
+INFO 2026-12-11 17:33:13,285 views 31144 14172 New user registered: sample@example.com
+INFO 2026-12-11 17:33:13,673 views 31144 14172 User logged in: sample@example.com
+INFO 2026-12-11 17:35:30,223 autoreload 15700 31312 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:35:30,270 autoreload 19352 30488 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:35:30,665 autoreload 33152 29128 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:35:30,703 autoreload 31072 12468 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:35:32,297 autoreload 27504 33684 Watching for file changes with StatReloader
+INFO 2026-12-11 17:35:32,311 autoreload 34728 35220 Watching for file changes with StatReloader
+INFO 2026-12-11 17:35:32,486 autoreload 2432 35448 Watching for file changes with StatReloader
+INFO 2026-12-11 17:35:32,517 autoreload 10300 31192 Watching for file changes with StatReloader
+INFO 2026-12-11 17:35:45,202 views 3840 32996 New user registered: sample@example.com
+INFO 2026-12-11 17:35:45,605 views 3840 32996 User logged in: sample@example.com
+INFO 2026-12-11 17:35:56,197 autoreload 34728 35220 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:35:56,199 autoreload 27504 33684 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:35:56,312 autoreload 10300 31192 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:35:56,314 autoreload 2432 35448 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\forms.py changed, reloading.
+INFO 2026-12-11 17:35:57,696 autoreload 13528 5184 Watching for file changes with StatReloader
+INFO 2026-12-11 17:35:57,697 autoreload 2948 23752 Watching for file changes with StatReloader
+INFO 2026-12-11 17:35:57,699 autoreload 7568 32164 Watching for file changes with StatReloader
+INFO 2026-12-11 17:35:57,699 autoreload 26104 23040 Watching for file changes with StatReloader
+INFO 2026-12-11 17:36:02,996 views 16588 32572 New user registered: sample@example.com
+INFO 2026-12-11 17:36:03,385 views 16588 32572 User logged in: sample@example.com
+INFO 2026-12-11 17:36:04,888 views 16588 32572 User logged out: 
+INFO 2026-12-11 22:21:50,816 views 21008 22948 New user registered: sample@example.com
+INFO 2026-12-11 22:39:39,741 autoreload 28068 28072 Watching for file changes with StatReloader
+WARNING 2026-12-11 22:39:56,306 log 28068 27652 Not Found: /favicon.ico
+INFO 2026-12-11 22:40:15,951 views 28068 27652 User logged in: admin@example.com
+WARNING 2026-12-11 22:40:24,139 log 28068 9888 Not Found: /favicon.ico
+INFO 2026-12-11 22:41:04,499 views 28068 9888 User logged in: admin@example.com
+INFO 2026-12-11 22:56:18,652 autoreload 20504 26944 Watching for file changes with StatReloader
+INFO 2026-12-11 23:04:31,337 autoreload 13900 27592 Watching for file changes with StatReloader
+INFO 2026-12-11 23:25:29,679 autoreload 28068 28072 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\urls.py changed, reloading.
+INFO 2026-12-11 23:25:30,152 autoreload 13900 27592 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\urls.py changed, reloading.
+INFO 2026-12-11 23:25:30,771 autoreload 29360 27960 Watching for file changes with StatReloader
+INFO 2026-12-11 23:25:31,147 autoreload 26296 28856 Watching for file changes with StatReloader
+INFO 2026-12-11 23:25:41,201 autoreload 29360 27960 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-11 23:25:41,502 autoreload 26296 28856 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\surveys\views.py changed, reloading.
+INFO 2026-12-11 23:25:42,360 autoreload 21148 29080 Watching for file changes with StatReloader
+INFO 2026-12-11 23:25:42,522 autoreload 28788 20384 Watching for file changes with StatReloader
+INFO 2026-12-11 23:46:08,146 views 21148 16164 User logged out: admin@example.com
+INFO 2026-12-11 23:46:21,950 views 21148 16164 User logged in: shagun.verma@rest.com
+INFO 2026-12-11 23:52:26,645 views 21148 24480 User logged out: admin@example.com
+INFO 2026-12-11 23:53:36,247 views 21148 24480 New user registered: anant@test.com
+INFO 2026-12-11 23:54:58,566 views 21148 24480 New user registered: anant13@gmail.com
+INFO 2026-12-11 23:55:09,342 views 21148 24480 User logged in: anant13@gmail.com
+INFO 2026-12-11 23:58:15,177 views 21148 13904 User logged out: shagun.verma@rest.com
+INFO 2026-12-11 23:58:20,759 views 21148 13904 User logged in: shagun.verma@rest.com
+INFO 2026-12-12 00:00:47,229 views 21148 13904 User logged out: shagun.verma@rest.com
+INFO 2026-12-12 00:03:16,501 views 21148 13904 User logged in: shagun.verma@rest.com
+INFO 2026-12-12 00:04:27,976 views 21148 13904 User logged out: shagun.verma@rest.com

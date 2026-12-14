@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ survey.title }} - Introduction{% endblock %}
+
+{% block extra_css %}
+<style>
+    .survey-intro-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 72px);
+        padding: 24px;
+    }
+
+    .survey-intro-card {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .survey-intro-card .card-body {
+        padding: 32px;
+    }
+
+    .survey-intro-card h2 {
+        margin-bottom: 12px;
+        font-size: 1.8rem;
+    }
+
+    .survey-intro-card .lead {
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .survey-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+        text-align: center;
+    }
+
+    .stat-item i {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+        color: rgba(244, 81, 30, 0.8);
+    }
+
+    .stat-item h6 {
+        margin: 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .survey-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .survey-intro-container {
+            padding: 16px;
+        }
+
+        .survey-intro-card .card-body {
+            padding: 20px;
+        }
+
+        .survey-stats {
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .survey-intro-card h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="survey-intro-container">
+    <div class="survey-intro-card">
+        <div class="card">
+            <div class="card-body">
+                <h2>{{ survey.title }}</h2>
+                <p class="lead">{{ survey.description }}</p>
+
+                <div class="survey-stats">
+                    <div class="stat-item">
+                        <div><i class="bi bi-question-circle"></i></div>
+                        <h6>{{ survey.total_questions }} Questions</h6>
+                    </div>
+                    <div class="stat-item">
+                        <div><i class="bi bi-clock"></i></div>
+                        <h6>5-10 Minutes</h6>
+                    </div>
+                    <div class="stat-item">
+                        <div><i class="bi bi-info-circle"></i></div>
+                        <h6>Your Feedback Matters</h6>
+                    </div>
+                </div>
+
+                <div class="survey-actions">
+                    {% if response %}
+                        {% if response.is_complete %}
+                        <a href="{% url 'user_surveys' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Back to Surveys
+                        </a>
+                        {% else %}
+                        <a href="{% url 'take_survey' survey.id %}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-arrow-right"></i> Resume Survey
+                        </a>
+                        <a href="{% url 'restart_survey' survey.id %}" class="btn btn-warning btn-lg">
+                            <i class="bi bi-arrow-clockwise"></i> Start Fresh
+                        </a>
+                        <a href="{% url 'user_surveys' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Back to Surveys
+                        </a>
+                        {% endif %}
+                    {% else %}
+                    <a href="{% url 'take_survey' survey.id %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-arrow-right"></i> Start Survey
+                    </a>
+                    <a href="{% url 'user_surveys' %}" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-arrow-left"></i> Back to Surveys
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

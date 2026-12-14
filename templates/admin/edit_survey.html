@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Survey - Survey Platform{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-pencil-square"></i> Edit Survey</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <!-- Survey Details -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Survey Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.title.id_for_label }}" class="form-label">Title</label>
+                        {{ form.title }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.description.id_for_label }}" class="form-label">Description</label>
+                        {{ form.description }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Questions -->
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Questions ({{ questions.count }})</h5>
+                    <a href="{% url 'add_question' survey.id %}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-plus"></i> Add Question
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                {% if questions %}
+                <div class="list-group list-group-flush">
+                    {% for question in questions %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">Q{{ question.order }}. {{ question.question_text }}</h6>
+                                <small class="text-muted">
+                                    <span class="badge bg-light text-dark">{{ question.get_question_type_display }}</span>
+                                    {% if question.is_required %}<span class="badge bg-info">Required</span>{% endif %}
+                                </small>
+                            </div>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'edit_question' question.id %}" class="btn btn-outline-secondary">Edit</a>
+                                <a href="{% url 'delete_question' question.id %}" class="btn btn-outline-danger" onclick="return confirm('Delete this question?')">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="p-4 text-center text-muted">
+                    <i class="bi bi-inbox"></i> No questions yet.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Survey Actions -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Survey Status</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">
+                    Status: 
+                    {% if survey.status == 'draft' %}
+                    <span class="badge bg-warning">Draft</span>
+                    {% elif survey.status == 'active' %}
+                    <span class="badge bg-success">Active</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Closed</span>
+                    {% endif %}
+                </p>
+
+                {% if survey.status == 'draft' and questions.count > 0 %}
+                <a href="{% url 'publish_survey' survey.id %}" class="btn btn-success w-100 mb-2">
+                    <i class="bi bi-play-circle"></i> Publish Survey
+                </a>
+                {% endif %}
+
+                {% if survey.status == 'active' %}
+                <a href="{% url 'close_survey' survey.id %}" class="btn btn-warning w-100 mb-2">
+                    <i class="bi bi-stop-circle"></i> Close Survey
+                </a>
+                <a href="{% url 'survey_results' survey.id %}" class="btn btn-info w-100">
+                    <i class="bi bi-graph-up"></i> View Results
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Info</h5>
+            </div>
+            <div class="card-body">
+                <small class="text-muted">
+                    <p><strong>Total Questions:</strong> {{ survey.total_questions }}</p>
+                    <p><strong>Responses:</strong> {{ survey.total_responses }}</p>
+                    <p><strong>Created:</strong> {{ survey.created_date|date:"M d, Y" }}</p>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Thank You - Survey Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card mt-5 border-0 shadow">
+            <div class="card-body p-5 text-center">
+                <i class="bi bi-check-circle" style="font-size: 4rem; color: #10B981;"></i>
+                <h2 class="mt-4 mb-3">Thank You!</h2>
+                <p class="lead text-muted mb-4">
+                    Your responses have been successfully submitted.
+                </p>
+                <p class="text-muted mb-4">
+                    We appreciate your valuable feedback. Your responses will help us improve our services.
+                </p>
+
+                <a href="{% url 'user_surveys' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-arrow-left"></i> Back to Surveys
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
