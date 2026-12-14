@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 from .forms import SignUpForm, LoginForm
 from .models import UserProfile
+from .signals import ensure_admin_role_if_eligible
 import logging
 
 logger = logging.getLogger(__name__)
@@ -68,9 +69,11 @@ def logout_view(request):
 
 @login_required(login_url='login')
 def profile_view(request):
-    try:
-        profile = request.user.userprofile
-    except UserProfile.DoesNotExist:
-        profile = UserProfile.objects.create(user=request.user, role='user')
+    profile = ensure_admin_role_if_eligible(request.user)
+    if profile is None:
+        try:
+            profile = request.user.userprofile
+        except UserProfile.DoesNotExist:
+            profile = UserProfile.objects.create(user=request.user, role='user')
 
     return render(request, 'user/profile.html', {'profile': profile})
