@@ -86,17 +86,30 @@ class QuestionOption(models.Model):
 
 class Response(models.Model):
     survey = models.ForeignKey(Survey, on_delete=models.CASCADE, related_name='responses')
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='survey_responses')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='survey_responses', null=True, blank=True)
+    session_key = models.CharField(max_length=40, null=True, blank=True, db_index=True)
     submission_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)
     is_complete = models.BooleanField(default=False)
 
     class Meta:
-        unique_together = ('survey', 'user')
+        constraints = [
+            models.UniqueConstraint(
+                fields=['survey', 'user'],
+                condition=models.Q(user__isnull=False),
+                name='unique_survey_user_response',
+            ),
+            models.UniqueConstraint(
+                fields=['survey', 'session_key'],
+                condition=models.Q(session_key__isnull=False),
+                name='unique_survey_session_response',
+            ),
+        ]
         ordering = ['-submission_date']
 
     def __str__(self):
-        return f"{self.survey.title} - {self.user.email}"
+        respondent = self.user.email if self.user else 'Anonymous'
+        return f"{self.survey.title} - {respondent}"
 
     @property
     def answers_count(self):
@@ -137,7 +150,8 @@ class SentimentAnalysis(models.Model):
         ordering = ['-analyzed_at']
 
     def __str__(self):
-        return f"Sentiment Analysis - {self.response.user.email}"
+        respondent = self.response.user.email if self.response.user else 'Anonymous'
+        return f"Sentiment Analysis - {respondent}"
 
 
 class SurveySummary(models.Model):

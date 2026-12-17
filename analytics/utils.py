@@ -53,7 +53,7 @@ def get_platform_analytics(user):
     """Get overall platform analytics for admin"""
     surveys = Survey.objects.filter(created_by=user)
     total_surveys = surveys.count()
-    total_participants = Response.objects.filter(survey__created_by=user).values('user').distinct().count()
+    total_participants = Response.objects.filter(survey__created_by=user).values('user', 'session_key').distinct().count()
     total_responses = Response.objects.filter(survey__created_by=user, is_complete=True).count()
 
     sentiments = SentimentAnalysis.objects.filter(

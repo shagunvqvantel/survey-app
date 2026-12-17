@@ -279,7 +279,7 @@
                     {% endif %}
                 </div>
                 <p>{{ answer.answer_text }}</p>
-                <small class="text-muted">By: {{ answer.response.user.email }} - {{ answer.created_at|date:"M d, Y" }}</small>
+                <small class="text-muted">By: {{ answer.response.user.email|default:"Anonymous" }} - {{ answer.created_at|date:"M d, Y" }}</small>
             </div>
             {% endfor %}
             {% else %}

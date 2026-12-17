@@ -490,12 +490,38 @@ def run_sentiment_analysis_view(request, survey_id):
 
 # USER PORTAL
 
-@login_required(login_url='login')
+def _get_session_key(request):
+    if not request.session.session_key:
+        request.session.create()
+    return request.session.session_key
+
+
+def _get_response_for_request(request, survey):
+    if request.user.is_authenticated:
+        return Response.objects.filter(survey=survey, user=request.user).first()
+    session_key = _get_session_key(request)
+    return Response.objects.filter(survey=survey, session_key=session_key).first()
+
+
+def _get_or_create_response_for_request(request, survey):
+    if request.user.is_authenticated:
+        return Response.objects.get_or_create(survey=survey, user=request.user)
+    session_key = _get_session_key(request)
+    return Response.objects.get_or_create(
+        survey=survey,
+        session_key=session_key,
+        defaults={'user': None},
+    )
+
+
 def user_surveys_view(request):
-    """List available surveys for users"""
+    """List available surveys for users without requiring login"""
     active_surveys = Survey.objects.filter(status='active')
-    # Only include completed responses, not in-progress ones
-    user_responses = Response.objects.filter(user=request.user, is_complete=True).values_list('survey_id', flat=True)
+    if request.user.is_authenticated:
+        user_responses = Response.objects.filter(user=request.user, is_complete=True).values_list('survey_id', flat=True)
+    else:
+        session_key = _get_session_key(request)
+        user_responses = Response.objects.filter(session_key=session_key, is_complete=True).values_list('survey_id', flat=True)
 
     context = {
         'active_surveys': active_surveys,
@@ -504,24 +530,18 @@ def user_surveys_view(request):
     return render(request, 'user/surveys_list.html', context)
 
 
-
 def survey_landing_view(request, survey_id):
     """Public survey landing page"""
     survey = get_object_or_404(Survey, id=survey_id, status='active')
-
-    if request.user.is_authenticated:
-        return redirect('survey_introduction', survey_id=survey.id)
-
-    return render(request, 'user/landing.html', {'survey': survey})
+    return redirect('survey_introduction', survey_id=survey.id)
 
 
-@login_required(login_url='login')
 def survey_introduction_view(request, survey_id):
     """Survey introduction page"""
     survey = get_object_or_404(Survey, id=survey_id, status='active')
 
-    # Check if user already has a response
-    response = Response.objects.filter(survey=survey, user=request.user).first()
+    # Check if visitor already has a response
+    response = _get_response_for_request(request, survey)
 
     context = {
         'survey': survey,
@@ -530,14 +550,12 @@ def survey_introduction_view(request, survey_id):
     return render(request, 'user/introduction.html', context)
 
 
-@login_required(login_url='login')
-@login_required(login_url='login')
 def restart_survey_view(request, survey_id):
     """Restart survey - delete previous draft and start fresh"""
     survey = get_object_or_404(Survey, id=survey_id, status='active')
     
     # Delete existing incomplete response and all its answers
-    response = Response.objects.filter(survey=survey, user=request.user).first()
+    response = _get_response_for_request(request, survey)
     if response and not response.is_complete:
         response.delete()
     
@@ -545,7 +563,6 @@ def restart_survey_view(request, survey_id):
     return redirect('take_survey', survey_id=survey.id)
 
 
-@login_required(login_url='login')
 def take_survey_view(request, survey_id, question_num=1):
     """Take survey - display one question at a time"""
     survey = get_object_or_404(Survey, id=survey_id, status='active')
@@ -558,7 +575,7 @@ def take_survey_view(request, survey_id, question_num=1):
     question = questions[question_num - 1]
 
     # Get or create response
-    response, created = Response.objects.get_or_create(survey=survey, user=request.user)
+    response, created = _get_or_create_response_for_request(request, survey)
 
     if request.method == 'POST':
         form = ResponseAnswerForm(question, request.POST)
@@ -613,11 +630,12 @@ def take_survey_view(request, survey_id, question_num=1):
     return render(request, 'user/survey.html', context)
 
 
-@login_required(login_url='login')
 def survey_review_view(request, survey_id):
     """Review survey answers before submission"""
     survey = get_object_or_404(Survey, id=survey_id, status='active')
-    response = get_object_or_404(Response, survey=survey, user=request.user)
+    response = _get_response_for_request(request, survey)
+    if response is None:
+        return redirect('survey_introduction', survey_id=survey.id)
 
     answers = response.answers.select_related('question').all()
 
@@ -625,7 +643,8 @@ def survey_review_view(request, survey_id):
         response.is_complete = True
         response.save()
         messages.success(request, 'Survey submitted successfully!')
-        logger.info(f"Survey submitted by {request.user.email}: {survey.id}")
+        respondent = request.user.email if request.user.is_authenticated else f"anonymous:{response.session_key}"
+        logger.info(f"Survey submitted by {respondent}: {survey.id}")
         return redirect('survey_thankyou', survey_id=survey.id)
 
     context = {
@@ -636,7 +655,6 @@ def survey_review_view(request, survey_id):
     return render(request, 'user/review.html', context)
 
 
-@login_required(login_url='login')
 def survey_thankyou_view(request, survey_id):
     """Thank you page after survey completion"""
     survey = get_object_or_404(Survey, id=survey_id)
