@@ -5,16 +5,15 @@
 {% block extra_css %}
 <style>
     .admin-page {
-        background: var(--hero-gradient);
-        background-attachment: fixed;
+        background: var(--page-bg);
         min-height: 100vh;
         display: flex;
         flex-direction: column;
     }
 
     .admin-page .main-content {
-        background: transparent;
-        padding: 24px 32px 32px;
+        background: var(--page-bg);
+        padding: 28px 32px 36px;
         flex: 1;
         display: flex;
         flex-direction: column;
@@ -23,67 +22,72 @@
 
     .page-header {
         margin-bottom: 24px;
-        color: #FFFFFF;
+        color: var(--primary-navy);
         font-weight: 700;
-        font-size: 2rem;
+        font-size: 1.85rem;
     }
 
     /* Analytics Cards */
     .analytics-row {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
+        gap: 14px;
         margin-bottom: 24px;
     }
 
     .analytics-card {
-        background: rgba(15, 18, 24, 0.42);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        border-radius: 16px;
-        padding: 16px 18px;
-        backdrop-filter: blur(24px) saturate(140%);
-        -webkit-backdrop-filter: blur(24px) saturate(140%);
-        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
-        transition: all 0.3s ease;
+        background: #FFFFFF;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        transition: all 0.25s ease;
         height: 100%;
     }
 
     .analytics-card:hover {
-        background: rgba(15, 18, 24, 0.52);
-        border-color: rgba(244, 81, 30, 0.5);
+        border-color: #CBD5E1;
         transform: translateY(-2px);
-        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 8px 22px rgba(11, 37, 69, 0.08);
     }
 
     .analytics-card-label {
         display: block;
-        color: rgba(255, 255, 255, 0.72);
-        font-size: 0.75rem;
-        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.72rem;
+        font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         margin-bottom: 8px;
     }
 
     .analytics-card-value {
-        background: linear-gradient(135deg, #F4511E 0%, #FF7043 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        color: var(--primary-navy);
         font-size: 2rem;
         font-weight: 700;
         margin: 0;
+        line-height: 1.1;
+    }
+
+    .analytics-card:nth-child(2) .analytics-card-value {
+        color: #16A34A;
+    }
+
+    .analytics-card:nth-child(3) .analytics-card-value {
+        color: var(--primary-blue);
+    }
+
+    .analytics-card:nth-child(4) .analytics-card-value {
+        color: #EA580C;
     }
 
     /* Surveys Table Styling */
     .surveys-container {
-        background: rgba(15, 18, 24, 0.42);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        border-radius: 16px;
+        background: #FFFFFF;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
         overflow: hidden;
-        backdrop-filter: blur(24px) saturate(140%);
-        -webkit-backdrop-filter: blur(24px) saturate(140%);
-        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
         display: flex;
         flex-direction: column;
         flex: 1;
@@ -91,9 +95,9 @@
     }
 
     .surveys-header {
-        background-color: #2D3748;
+        background-color: #F8FAFC;
         padding: 16px 20px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid var(--border-color);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -101,31 +105,31 @@
     }
 
     .surveys-header h5 {
-        color: #FFFFFF;
+        color: var(--primary-navy);
         margin: 0;
         font-weight: 700;
         font-size: 1rem;
     }
 
     .surveys-header .btn-create {
-        background: rgba(244, 81, 30, 0.9);
-        border: 1px solid rgba(244, 81, 30, 1);
+        background: var(--primary-navy);
+        border: 1px solid var(--primary-navy);
         color: #FFFFFF;
         font-weight: 600;
-        padding: 7px 14px;
-        border-radius: 6px;
-        font-size: 0.75rem;
+        padding: 8px 14px;
+        border-radius: 9999px;
+        font-size: 0.78rem;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        transition: all 0.3s ease;
+        gap: 6px;
+        transition: all 0.2s ease;
     }
 
     .surveys-header .btn-create:hover {
-        background: rgba(244, 81, 30, 1);
-        box-shadow: 0 8px 20px rgba(244, 81, 30, 0.4);
-        transform: translateY(-2px);
+        background: var(--primary-navy-hover);
+        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.2);
+        transform: translateY(-1px);
         color: #FFFFFF;
     }
 
@@ -140,9 +144,9 @@
         align-items: center;
         gap: 16px;
         padding: 14px 20px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        transition: all 0.3s ease;
-        background: linear-gradient(135deg, rgba(244, 81, 30, 0.04) 0%, rgba(255, 112, 67, 0.04) 100%);
+        border-bottom: 1px solid var(--border-color);
+        transition: all 0.2s ease;
+        background: #FFFFFF;
     }
 
     .survey-row:last-child {
@@ -150,8 +154,7 @@
     }
 
     .survey-row:hover {
-        background: linear-gradient(135deg, rgba(244, 81, 30, 0.08) 0%, rgba(255, 112, 67, 0.08) 100%);
-        padding-left: 24px;
+        background: #F8FAFC;
     }
 
     .survey-info {
@@ -160,9 +163,9 @@
     }
 
     .survey-title {
-        color: #FFFFFF;
+        color: var(--primary-navy);
         font-weight: 600;
-        font-size: 0.95rem;
+        font-size: 0.96rem;
         margin-bottom: 4px;
         white-space: nowrap;
         overflow: hidden;
@@ -170,7 +173,7 @@
     }
 
     .survey-meta {
-        color: rgba(255, 255, 255, 0.72);
+        color: var(--text-muted);
         font-size: 0.8rem;
         display: flex;
         gap: 16px;
@@ -189,23 +192,26 @@
     .survey-status .badge {
         padding: 4px 10px;
         font-weight: 600;
-        font-size: 0.65rem;
-        border-radius: 4px;
+        font-size: 0.7rem;
+        border-radius: 9999px;
     }
 
     .survey-status .badge.bg-success {
-        background: rgba(52, 211, 153, 0.9) !important;
-        color: #FFFFFF;
+        background: #DCFCE7 !important;
+        color: #166534 !important;
+        border: 1px solid #BBF7D0;
     }
 
     .survey-status .badge.bg-warning {
-        background: rgba(251, 191, 36, 0.9) !important;
-        color: #000000;
+        background: #FEF3C7 !important;
+        color: #92400E !important;
+        border: 1px solid #FDE68A;
     }
 
     .survey-status .badge.bg-secondary {
-        background: rgba(107, 114, 128, 0.9) !important;
-        color: #FFFFFF;
+        background: #F1F5F9 !important;
+        color: #475569 !important;
+        border: 1px solid #CBD5E1;
     }
 
     .survey-actions {
@@ -215,28 +221,29 @@
     }
 
     .survey-actions .btn-action {
-        background: rgba(244, 81, 30, 0.8);
-        border: 1px solid rgba(244, 81, 30, 0.9);
-        color: #FFFFFF;
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        color: var(--primary-navy);
         font-weight: 600;
-        padding: 5px 10px;
-        border-radius: 4px;
-        font-size: 0.7rem;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        font-size: 0.75rem;
         text-decoration: none;
         display: inline-block;
-        transition: all 0.3s ease;
+        transition: all 0.2s ease;
         white-space: nowrap;
     }
 
     .survey-actions .btn-action:hover {
-        background: rgba(244, 81, 30, 1);
-        box-shadow: 0 4px 12px rgba(244, 81, 30, 0.3);
+        background: var(--primary-navy);
+        border-color: var(--primary-navy);
+        color: #FFFFFF;
     }
 
     .surveys-empty {
         padding: 40px 20px;
         text-align: center;
-        color: rgba(255, 255, 255, 0.72);
+        color: var(--text-muted);
         flex: 1;
         display: flex;
         flex-direction: column;
@@ -415,7 +422,7 @@
         {% else %}
         <div class="surveys-empty">
             <i class="bi bi-inbox"></i>
-            <p>No surveys yet. <a href="{% url 'create_survey' %}" style="color: #F4511E; font-weight: 600;">Create one</a></p>
+            <p>No surveys yet. <a href="{% url 'create_survey' %}" style="color: #2563EB; font-weight: 600;">Create one</a></p>
         </div>
         {% endif %}
     </div>
