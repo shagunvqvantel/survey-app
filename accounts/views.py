@@ -63,7 +63,6 @@ def login_view(request):
 def logout_view(request):
     logger.info(f"User logged out: {request.user.email}")
     logout(request)
-    messages.success(request, 'You have been logged out successfully.')
     return redirect('/')
 
 

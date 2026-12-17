@@ -10,13 +10,15 @@
         :root {
             --primary-navy: #0B2545;
             --primary-navy-hover: #13345D;
+            --secondary-navy: #1E3A5F;
             --primary-blue: #2563EB;
             --primary-blue-hover: #1D4ED8;
             --sidebar-bg: #081E38;
             --page-bg: #F5F7FA;
             --card-bg: #FFFFFF;
             --border-color: #E2E8F0;
-            --text-dark: #0F172A;
+            --text-dark: #1E293B;
+            --text-label: #334155;
             --text-muted: #64748B;
             --hero-gradient:
                 radial-gradient(ellipse at 52% 112%, rgba(37, 99, 235, 0.92) 0%, rgba(29, 78, 216, 0.72) 28%, transparent 62%),
@@ -332,7 +334,7 @@
             border-bottom: 1px solid var(--border-color);
             padding: 16px 20px;
             font-weight: 600;
-            color: var(--primary-navy);
+            color: var(--secondary-navy);
             border-radius: 14px 14px 0 0;
         }
 
@@ -342,7 +344,7 @@
         }
 
         .card-body .form-label {
-            color: var(--primary-navy);
+            color: var(--text-label);
         }
 
         .card-body .form-control {
@@ -375,7 +377,15 @@
         }
 
         .card h5, .card h4, .card h3 {
+            color: var(--secondary-navy);
+        }
+
+        .card h2 {
             color: var(--primary-navy);
+        }
+
+        .card .card-title {
+            color: var(--secondary-navy);
         }
 
         .card .text-muted {
@@ -552,7 +562,7 @@
         .form-label {
             margin-bottom: 8px;
             font-weight: 600;
-            color: var(--primary-navy);
+            color: var(--text-label);
         }
 
         .progress {
@@ -575,26 +585,42 @@
             line-height: 1.3;
         }
 
+        h2 i, h3 i, h5 i {
+            color: var(--primary-blue);
+        }
+
         h3 {
             margin-bottom: 20px;
             font-weight: 600;
-            color: var(--primary-navy);
+            color: var(--secondary-navy);
             line-height: 1.35;
         }
 
         h4 {
             font-weight: 600;
-            color: var(--primary-navy);
+            color: var(--secondary-navy);
         }
 
         h5 {
             margin-bottom: 14px;
             font-weight: 600;
-            color: var(--primary-navy);
+            color: var(--secondary-navy);
         }
 
         h6 {
-            color: var(--primary-navy);
+            color: var(--text-label);
+        }
+
+        a {
+            color: var(--primary-blue);
+        }
+
+        a:hover {
+            color: var(--primary-blue-hover);
+        }
+
+        .btn, .nav-link, .navbar-brand, .dropdown-item {
+            text-decoration: none;
         }
 
         .text-muted {
