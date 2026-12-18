@@ -5,7 +5,10 @@
 {% block extra_css %}
 <style>
     .admin-page {
-        background: linear-gradient(155deg, #DCE7F7 0%, #E7EFFB 50%, #D3E1F4 100%);
+        background:
+            radial-gradient(circle at 15% 20%, rgba(147, 197, 253, 0.45) 0%, transparent 45%),
+            radial-gradient(circle at 85% 75%, rgba(96, 165, 250, 0.35) 0%, transparent 50%),
+            linear-gradient(155deg, #D8E6F8 0%, #E7EFFB 50%, #CFDEF3 100%);
         background-attachment: fixed;
         min-height: 100vh;
         display: flex;
@@ -28,7 +31,7 @@
         font-size: 1.85rem;
     }
 
-    /* Analytics Cards */
+    /* Analytics Cards - Glassmorphism */
     .analytics-row {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -37,19 +40,22 @@
     }
 
     .analytics-card {
-        background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
-        border: 1px solid #BFDBFE;
-        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.52);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 16px;
         padding: 18px 20px;
-        box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+        backdrop-filter: blur(20px) saturate(150%);
+        -webkit-backdrop-filter: blur(20px) saturate(150%);
+        box-shadow: 0 12px 32px rgba(11, 37, 69, 0.1);
         transition: all 0.25s ease;
         height: 100%;
     }
 
     .analytics-card:hover {
-        border-color: #93C5FD;
+        background: rgba(255, 255, 255, 0.68);
+        border-color: rgba(147, 197, 253, 0.85);
         transform: translateY(-2px);
-        box-shadow: 0 12px 30px rgba(11, 37, 69, 0.13);
+        box-shadow: 0 16px 38px rgba(11, 37, 69, 0.14);
     }
 
     .analytics-card-label {
@@ -82,13 +88,15 @@
         color: #EA580C;
     }
 
-    /* Surveys Table Styling */
+    /* Surveys Table Styling - Glassmorphism */
     .surveys-container {
-        background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
-        border: 1px solid #BFDBFE;
-        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.52);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+        backdrop-filter: blur(20px) saturate(150%);
+        -webkit-backdrop-filter: blur(20px) saturate(150%);
+        box-shadow: 0 12px 32px rgba(11, 37, 69, 0.1);
         display: flex;
         flex-direction: column;
         flex: 1;
@@ -96,9 +104,9 @@
     }
 
     .surveys-header {
-        background-color: #E6EFFC;
+        background: rgba(230, 239, 252, 0.55);
         padding: 16px 20px;
-        border-bottom: 1px solid #BFDBFE;
+        border-bottom: 1px solid rgba(191, 219, 254, 0.65);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -145,9 +153,9 @@
         align-items: center;
         gap: 16px;
         padding: 14px 20px;
-        border-bottom: 1px solid var(--border-color);
+        border-bottom: 1px solid rgba(191, 219, 254, 0.55);
         transition: all 0.2s ease;
-        background: #FFFFFF;
+        background: transparent;
     }
 
     .survey-row:last-child {
@@ -155,7 +163,7 @@
     }
 
     .survey-row:hover {
-        background: #F8FAFC;
+        background: rgba(255, 255, 255, 0.45);
     }
 
     .survey-info {

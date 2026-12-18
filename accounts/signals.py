@@ -1,4 +1,5 @@
 import os
+from decouple import config
 from django.db.models.signals import post_save
 from django.contrib.auth.signals import user_logged_in
 from django.dispatch import receiver
@@ -7,7 +8,12 @@ from .models import UserProfile
 
 
 def _get_admin_emails():
-    raw = os.environ.get('ADMIN_EMAILS') or os.environ.get('ADMIN_EMAIL') or ''
+    raw = (
+        os.environ.get('ADMIN_EMAILS')
+        or os.environ.get('ADMIN_EMAIL')
+        or config('ADMIN_EMAILS', default='')
+        or config('ADMIN_EMAIL', default='')
+    )
     return {email.strip().strip('"\'').lower() for email in raw.split(',') if email.strip().strip('"\'')}
 
 
