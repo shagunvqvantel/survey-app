@@ -10,21 +10,23 @@
     {% for survey in active_surveys %}
     <div class="col-md-6 mb-4">
         <div class="card h-100">
-            <div class="card-body">
+            <div class="card-body d-flex flex-column">
                 <h5 class="card-title">{{ survey.title }}</h5>
-                <p class="card-text text-muted">{{ survey.description|truncatewords:20 }}</p>
-                <div class="mb-3">
-                    <small class="text-muted">
-                        <i class="bi bi-question-circle"></i> {{ survey.total_questions }} Questions
-                    </small>
+                <p class="card-text text-muted flex-grow-1">{{ survey.description|truncatewords:20 }}</p>
+                <div class="mt-auto pt-2">
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <i class="bi bi-question-circle"></i> {{ survey.total_questions }} Questions
+                        </small>
+                    </div>
+                    {% if survey.id in user_responses %}
+                    <span class="badge bg-success mb-0"><i class="bi bi-check-circle"></i> Completed</span>
+                    {% else %}
+                    <a href="{% url 'survey_introduction' survey.id %}" class="btn btn-primary w-100 mb-0">
+                        <i class="bi bi-arrow-right"></i> Take Survey
+                    </a>
+                    {% endif %}
                 </div>
-                {% if survey.id in user_responses %}
-                <span class="badge bg-success mb-3"><i class="bi bi-check-circle"></i> Completed</span>
-                {% else %}
-                <a href="{% url 'survey_introduction' survey.id %}" class="btn btn-primary w-100">
-                    <i class="bi bi-arrow-right"></i> Take Survey
-                </a>
-                {% endif %}
             </div>
         </div>
     </div>
