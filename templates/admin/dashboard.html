@@ -17,7 +17,7 @@
 
     .admin-page .main-content {
         background: transparent;
-        padding: 28px 32px 36px;
+        padding: 22px 32px 28px;
         flex: 1;
         display: flex;
         flex-direction: column;
@@ -25,21 +25,21 @@
     }
 
     .dashboard-header {
-        margin-bottom: 20px;
+        margin-bottom: 16px;
         color: var(--primary-navy);
         font-weight: 700;
-        font-size: 1.8rem;
+        font-size: 1.6rem;
     }
 
     /* Analytics KPI Strip - Glassmorphism */
     .analytics-card {
         background: rgba(255, 255, 255, 0.52);
         border: 1px solid rgba(255, 255, 255, 0.72);
-        border-radius: 16px;
-        padding: 18px 20px;
+        border-radius: 14px;
+        padding: 14px 18px;
         backdrop-filter: blur(20px) saturate(150%);
         -webkit-backdrop-filter: blur(20px) saturate(150%);
-        box-shadow: 0 12px 32px rgba(11, 37, 69, 0.1);
+        box-shadow: 0 10px 26px rgba(11, 37, 69, 0.08);
         transition: all 0.25s ease;
         height: 100%;
     }
@@ -48,22 +48,22 @@
         background: rgba(255, 255, 255, 0.68);
         border-color: rgba(147, 197, 253, 0.85);
         transform: translateY(-2px);
-        box-shadow: 0 16px 38px rgba(11, 37, 69, 0.14);
+        box-shadow: 0 14px 32px rgba(11, 37, 69, 0.12);
     }
 
     .analytics-card-label {
         display: block;
         color: var(--text-muted);
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
     }
 
     .analytics-card-value {
         color: var(--primary-navy);
-        font-size: 2rem;
+        font-size: 1.75rem;
         font-weight: 700;
         margin: 0;
         line-height: 1.1;
@@ -85,14 +85,13 @@
     .current-survey-card {
         background: rgba(255, 255, 255, 0.52);
         border: 1px solid rgba(255, 255, 255, 0.72);
-        border-radius: 16px;
+        border-radius: 14px;
         overflow: visible;
         backdrop-filter: blur(20px) saturate(150%);
         -webkit-backdrop-filter: blur(20px) saturate(150%);
-        box-shadow: 0 12px 32px rgba(11, 37, 69, 0.1);
+        box-shadow: 0 10px 26px rgba(11, 37, 69, 0.08);
         display: flex;
         flex-direction: column;
-        height: 100%;
         transition: all 0.25s ease;
     }
 
@@ -103,9 +102,9 @@
 
     .current-survey-header {
         background: rgba(230, 239, 252, 0.55);
-        padding: 14px 20px;
+        padding: 12px 18px;
         border-bottom: 1px solid rgba(191, 219, 254, 0.65);
-        border-radius: 16px 16px 0 0;
+        border-radius: 14px 14px 0 0;
         flex-shrink: 0;
     }
 
@@ -118,12 +117,19 @@
 
     .current-survey-body {
         background: transparent;
-        padding: 20px;
+        padding: 16px 18px;
         display: flex;
         flex-direction: column;
-        flex: 1;
+        gap: 6px;
         border-radius: 0 0 14px 14px;
         overflow: hidden;
+    }
+
+    .current-survey-body .analytics-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 6px;
+        margin-bottom: 10px;
     }
 
     .current-survey-title {
@@ -222,12 +228,12 @@
     .surveys-table-card {
         background: rgba(255, 255, 255, 0.52);
         border: 1px solid rgba(255, 255, 255, 0.72);
-        border-radius: 16px;
-        padding: 20px 24px;
+        border-radius: 14px;
+        padding: 16px 20px;
         overflow: visible;
         backdrop-filter: blur(20px) saturate(150%);
         -webkit-backdrop-filter: blur(20px) saturate(150%);
-        box-shadow: 0 12px 32px rgba(11, 37, 69, 0.1);
+        box-shadow: 0 10px 26px rgba(11, 37, 69, 0.08);
         display: flex;
         flex-direction: column;
         min-height: 0;
@@ -421,8 +427,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 16px;
-        flex: 1;
-        min-height: 0;
+        align-items: start;
     }
 
     .dashboard-content-wrapper .current-survey-card {
