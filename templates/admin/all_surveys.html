@@ -39,7 +39,6 @@
     .analytics-card {
         background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
         border: 1px solid #BFDBFE;
-        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         padding: 18px 20px;
         box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
@@ -87,7 +86,6 @@
     .surveys-container {
         background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
         border: 1px solid #BFDBFE;
-        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         overflow: hidden;
         box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
@@ -356,7 +354,7 @@
 {% block body_class %}admin-page{% endblock %}
 
 {% block content %}
-<h2 class="page-header"><i class="bi bi-list-check"></i> All Surveys</h2>
+<h2 class="page-header">All Surveys</h2>
 
 <!-- Analytics Cards -->
 <div class="analytics-row">
@@ -381,7 +379,7 @@
 <!-- Surveys List -->
 <div class="surveys-container">
     <div class="surveys-header">
-        <h5><i class="bi bi-list-ul"></i> Survey List</h5>
+        <h5>Survey List</h5>
         <a href="{% url 'create_survey' %}" class="btn-create">
             <i class="bi bi-plus-circle"></i> New Survey
         </a>

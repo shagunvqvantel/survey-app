@@ -32,7 +32,6 @@
     .analytics-card {
         background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
         border: 1px solid #BFDBFE;
-        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         padding: 18px 20px;
         box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
@@ -80,7 +79,6 @@
     .current-survey-card {
         background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
         border: 1px solid #BFDBFE;
-        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         overflow: visible;
         box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
@@ -93,7 +91,7 @@
         background-color: #E6EFFC;
         padding: 14px 20px;
         border-bottom: 1px solid #BFDBFE;
-        border-radius: 10px 10px 0 0;
+        border-radius: 14px 14px 0 0;
         flex-shrink: 0;
     }
 
@@ -208,7 +206,6 @@
     .surveys-table-card {
         background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
         border: 1px solid #BFDBFE;
-        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         padding: 20px 24px;
         overflow: visible;
@@ -532,7 +529,7 @@
     {% if current_survey %}
     <div class="current-survey-card">
         <div class="current-survey-header">
-            <h5><i class="bi bi-graph-up"></i> Current Survey</h5>
+            <h5>Current Survey</h5>
         </div>
         <div class="current-survey-body">
             <h6 class="current-survey-title">{{ current_survey.title }}</h6>
@@ -564,7 +561,7 @@
     <div class="surveys-table-card">
         <div class="surveys-table-heading-wrapper">
             <div class="surveys-table-heading">
-                <i class="bi bi-clock-history"></i> Recent Surveys
+                Recent Surveys
             </div>
             <a href="{% url 'create_survey' %}" class="btn-create-new">
                 <i class="bi bi-plus-circle"></i> New
