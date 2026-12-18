@@ -2,36 +2,103 @@
 
 {% block title %}Analytics - Survey Platform{% endblock %}
 
-{% block content %}
-<h2 class="mb-4">Platform Analytics</h2>
+{% block extra_css %}
+<style>
+    .main-content {
+        padding: 22px 36px 24px;
+    }
 
-<div class="row mb-4">
-    <div class="col-md-3">
-        <div class="card">
+    .analytics-page-title {
+        margin-bottom: 16px;
+        font-size: 1.55rem;
+    }
+
+    .analytics-compact-row {
+        margin-bottom: 16px !important;
+    }
+
+    .analytics-compact-row > [class*="col-"] {
+        margin-bottom: 12px;
+    }
+
+    .analytics-compact-row .card {
+        margin-bottom: 0;
+    }
+
+    .analytics-kpi .card-body {
+        padding: 14px 18px;
+    }
+
+    .analytics-kpi .card-title {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
+    }
+
+    .analytics-kpi h2 {
+        font-size: 1.75rem;
+        margin-bottom: 0;
+    }
+
+    .analytics-detail-card .card-header {
+        padding: 12px 18px;
+    }
+
+    .analytics-detail-card .card-body {
+        padding: 16px 18px;
+    }
+
+    .analytics-detail-card .progress {
+        height: 8px;
+        margin-bottom: 12px;
+    }
+
+    .analytics-detail-card .summary-item {
+        margin-bottom: 12px;
+    }
+
+    .analytics-detail-card .summary-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .analytics-detail-card h6 {
+        margin-bottom: 2px;
+        font-size: 0.92rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2 class="analytics-page-title">Platform Analytics</h2>
+
+<div class="row analytics-compact-row">
+    <div class="col-md-3 col-sm-6">
+        <div class="card analytics-kpi">
             <div class="card-body">
                 <h6 class="card-title text-muted">Total Surveys</h6>
                 <h2 class="mb-0">{{ analytics.total_surveys }}</h2>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card">
+    <div class="col-md-3 col-sm-6">
+        <div class="card analytics-kpi">
             <div class="card-body">
                 <h6 class="card-title text-muted">Total Participants</h6>
                 <h2 class="mb-0">{{ analytics.total_participants }}</h2>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card">
+    <div class="col-md-3 col-sm-6">
+        <div class="card analytics-kpi">
             <div class="card-body">
                 <h6 class="card-title text-muted">Total Responses</h6>
                 <h2 class="mb-0">{{ analytics.total_responses }}</h2>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card">
+    <div class="col-md-3 col-sm-6">
+        <div class="card analytics-kpi">
             <div class="card-body">
                 <h6 class="card-title text-muted">Sentiment Analyzed</h6>
                 <h2 class="mb-0">{{ analytics.sentiments.positive|add:analytics.sentiments.neutral|add:analytics.sentiments.negative }}</h2>
@@ -40,15 +107,15 @@
     </div>
 </div>
 
-<div class="row">
+<div class="row analytics-compact-row">
     <div class="col-md-6">
-        <div class="card">
+        <div class="card analytics-detail-card h-100">
             <div class="card-header">
                 <h5 class="mb-0">Sentiment Distribution</h5>
             </div>
             <div class="card-body">
-                <div class="mb-3">
-                    <div class="d-flex justify-content-between mb-2">
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between mb-1">
                         <span>Positive</span>
                         <strong>{{ analytics.positive_percentage|floatformat:1 }}%</strong>
                     </div>
@@ -57,8 +124,8 @@
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <div class="d-flex justify-content-between mb-2">
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between mb-1">
                         <span>Neutral</span>
                         <strong>{{ analytics.neutral_percentage|floatformat:1 }}%</strong>
                     </div>
@@ -68,11 +135,11 @@
                 </div>
 
                 <div>
-                    <div class="d-flex justify-content-between mb-2">
+                    <div class="d-flex justify-content-between mb-1">
                         <span>Negative</span>
                         <strong>{{ analytics.negative_percentage|floatformat:1 }}%</strong>
                     </div>
-                    <div class="progress">
+                    <div class="progress mb-0">
                         <div class="progress-bar bg-danger" style="width: {{ analytics.negative_percentage }}%"></div>
                     </div>
                 </div>
@@ -81,33 +148,33 @@
     </div>
 
     <div class="col-md-6">
-        <div class="card">
+        <div class="card analytics-detail-card h-100">
             <div class="card-header">
                 <h5 class="mb-0">Summary</h5>
             </div>
             <div class="card-body">
-                <div class="mb-4">
+                <div class="summary-item">
                     <h6>Positive Responses</h6>
-                    <p class="mb-0">{{ analytics.sentiments.positive }} responses</p>
+                    <p class="mb-0 text-muted">{{ analytics.sentiments.positive }} responses</p>
                 </div>
 
-                <div class="mb-4">
+                <div class="summary-item">
                     <h6>Neutral Responses</h6>
-                    <p class="mb-0">{{ analytics.sentiments.neutral }} responses</p>
+                    <p class="mb-0 text-muted">{{ analytics.sentiments.neutral }} responses</p>
                 </div>
 
-                <div>
+                <div class="summary-item">
                     <h6>Negative Responses</h6>
-                    <p class="mb-0">{{ analytics.sentiments.negative }} responses</p>
+                    <p class="mb-0 text-muted">{{ analytics.sentiments.negative }} responses</p>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="mt-4">
-    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left"></i> Back to Dashboard
+<div class="mt-2">
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary mb-0">
+        Back to Dashboard
     </a>
 </div>
 {% endblock %}

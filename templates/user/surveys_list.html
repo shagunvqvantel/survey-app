@@ -3,28 +3,99 @@
 {% block title %}Surveys - Survey Platform{% endblock %}
 {% block body_class %}user-mode-page{% endblock %}
 
+{% block extra_css %}
+<style>
+    .surveys-page-title {
+        margin-bottom: 18px;
+        font-size: 1.6rem;
+    }
+
+    .surveys-grid-row {
+        margin-bottom: 0 !important;
+    }
+
+    .surveys-grid-row > [class*="col-"] {
+        margin-bottom: 16px;
+    }
+
+    .survey-list-card {
+        margin-bottom: 0 !important;
+        border-radius: 14px !important;
+    }
+
+    .survey-list-card .card-body {
+        padding: 16px 18px;
+    }
+
+    .survey-list-card .card-title {
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.35;
+        margin-bottom: 6px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .survey-list-card .card-text {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        margin-bottom: 12px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .survey-list-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(191, 219, 254, 0.55);
+    }
+
+    .survey-q-badge {
+        background: #EFF6FF;
+        color: #1E40AF;
+        border: 1px solid #BFDBFE;
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 5px 10px;
+        white-space: nowrap;
+    }
+
+    .survey-take-btn {
+        padding: 6px 14px;
+        font-size: 0.82rem;
+        border-radius: 8px;
+        white-space: nowrap;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<h2 class="mb-4"><i class="bi bi-clipboard-check"></i> Available Surveys</h2>
+<h2 class="surveys-page-title">{% if not user.is_authenticated or user.userprofile.role != 'admin' %}<i class="bi bi-clipboard-check"></i> {% endif %}Available Surveys</h2>
 
 {% if active_surveys %}
-<div class="row">
+<div class="row surveys-grid-row">
     {% for survey in active_surveys %}
-    <div class="col-md-6 mb-4">
-        <div class="card h-100">
+    <div class="col-lg-4 col-md-6">
+        <div class="card h-100 survey-list-card">
             <div class="card-body d-flex flex-column">
                 <h5 class="card-title">{{ survey.title }}</h5>
-                <p class="card-text text-muted flex-grow-1">{{ survey.description|truncatewords:20 }}</p>
-                <div class="mt-auto pt-2">
-                    <div class="mb-3">
-                        <span class="badge" style="background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; font-weight: 600;">
-                            <i class="bi bi-question-circle"></i> {{ survey.total_questions }} Questions
-                        </span>
-                    </div>
+                <p class="card-text text-muted flex-grow-1">{{ survey.description|truncatewords:18 }}</p>
+                <div class="mt-auto survey-list-footer">
+                    <span class="badge survey-q-badge">
+                        {{ survey.total_questions }} Questions
+                    </span>
                     {% if survey.id in user_responses %}
-                    <span class="badge bg-success mb-0"><i class="bi bi-check-circle"></i> Completed</span>
+                    <span class="badge bg-success mb-0">Completed</span>
                     {% else %}
-                    <a href="{% url 'survey_introduction' survey.id %}" class="btn btn-primary w-100 mb-0">
-                        <i class="bi bi-arrow-right"></i> Take Survey
+                    <a href="{% url 'survey_introduction' survey.id %}" class="btn btn-primary survey-take-btn mb-0 me-0">
+                        Take Survey <i class="bi bi-arrow-right"></i>
                     </a>
                     {% endif %}
                 </div>

@@ -388,3 +388,15 @@ INFO 2026-12-11 23:58:20,759 views 21148 13904 User logged in: shagun.verma@rest
 INFO 2026-12-12 00:00:47,229 views 21148 13904 User logged out: shagun.verma@rest.com
 INFO 2026-12-12 00:03:16,501 views 21148 13904 User logged in: shagun.verma@rest.com
 INFO 2026-12-12 00:04:27,976 views 21148 13904 User logged out: shagun.verma@rest.com
+INFO 2026-12-14 15:04:45,774 views 3992 22148 New user registered: sample@example.com
+INFO 2026-12-17 17:27:10,280 views 30036 9276 Survey submitted by anonymous:w6zages51ls1aqxjjcr9hoqa6dv901bd: 10
+INFO 2026-12-18 15:11:44,081 autoreload 8240 4744 Watching for file changes with StatReloader
+WARNING 2026-12-18 15:12:31,703 log 8240 27692 Not Found: /favicon.ico
+INFO 2026-12-18 15:12:56,452 views 8240 27692 New user registered: shagun.verma@qvantel.com
+INFO 2026-12-18 15:12:59,339 views 8240 27692 User logged in: shagun.verma@qvantel.com
+INFO 2026-12-18 15:13:24,223 views 8240 27692 User logged out: shagun.verma@qvantel.com
+INFO 2026-12-18 15:13:29,758 views 8240 27692 User logged in: shagun.verma@qvantel.com
+INFO 2026-12-18 15:14:35,902 autoreload 8240 4744 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\signals.py changed, reloading.
+INFO 2026-12-18 15:14:38,003 autoreload 2300 17124 Watching for file changes with StatReloader
+INFO 2026-12-18 15:15:51,235 views 2300 13800 User logged out: shagun.verma@qvantel.com
+INFO 2026-12-18 15:15:54,461 views 2300 13800 User logged in: shagun.verma@qvantel.com
