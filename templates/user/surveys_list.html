@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}Surveys - Survey Platform{% endblock %}
+{% block body_class %}user-mode-page{% endblock %}
 
 {% block content %}
 <h2 class="mb-4"><i class="bi bi-clipboard-check"></i> Available Surveys</h2>
@@ -15,9 +16,9 @@
                 <p class="card-text text-muted flex-grow-1">{{ survey.description|truncatewords:20 }}</p>
                 <div class="mt-auto pt-2">
                     <div class="mb-3">
-                        <small class="text-muted">
+                        <span class="badge" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; font-weight: 600;">
                             <i class="bi bi-question-circle"></i> {{ survey.total_questions }} Questions
-                        </small>
+                        </span>
                     </div>
                     {% if survey.id in user_responses %}
                     <span class="badge bg-success mb-0"><i class="bi bi-check-circle"></i> Completed</span>

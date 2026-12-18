@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}{{ survey.title }} - Question {{ question_num }}{% endblock %}
+{% block body_class %}user-mode-page{% endblock %}
 
 {% block content %}
 <div class="survey-wrapper">
@@ -74,28 +75,34 @@
 
 /* Single Card Container */
 .survey-card {
-    background: #FFFFFF;
-    border: 1px solid var(--border-color);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
+    border: 1px solid #BFDBFE;
+    border-top: 4px solid #2563EB;
     border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(11, 37, 69, 0.06);
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.09);
     padding: 32px;
     box-sizing: border-box;
     transition: all 0.25s ease;
 }
 
 .survey-card:hover {
-    border-color: #CBD5E1;
-    box-shadow: 0 8px 28px rgba(11, 37, 69, 0.09);
+    border-color: #93C5FD;
+    box-shadow: 0 14px 34px rgba(37, 99, 235, 0.13);
 }
 
 /* Question Number */
 .question-number {
-    font-size: 0.82rem;
-    color: var(--primary-blue);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    font-size: 0.78rem;
+    color: #1D4ED8;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
 }
 
 /* Question Text */
@@ -176,10 +183,10 @@
     align-items: center;
     gap: 10px;
     margin: 0 !important;
-    padding: 10px 14px !important;
-    border: 1px solid var(--border-color);
+    padding: 12px 14px !important;
+    border: 1px solid #BFDBFE;
     border-radius: 10px;
-    background: #F8FAFC;
+    background: #F0F6FF;
     font-weight: 500;
     color: var(--primary-navy);
     cursor: pointer;
@@ -192,8 +199,14 @@
 }
 
 .options-grid label:hover {
-    background: #EFF6FF;
-    border-color: #93C5FD;
+    background: #DBEAFE;
+    border-color: #60A5FA;
+}
+
+.options-grid label:has(input:checked) {
+    background: #DBEAFE;
+    border-color: #2563EB;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
 }
 
 /* Radio & Checkbox Inputs */
@@ -325,27 +338,27 @@ select option:checked {
 }
 
 .button-row .btn-primary {
-    background: #0B2545;
-    border: 1px solid #0B2545;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    border: 1px solid #2563EB;
     color: #FFFFFF;
 }
 
 .button-row .btn-primary:hover {
-    background: #13345D;
-    border-color: #13345D;
+    background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+    border-color: #1D4ED8;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(11, 37, 69, 0.22);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
 }
 
 .button-row .btn-outline-secondary {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    color: #0B2545;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1D4ED8;
 }
 
 .button-row .btn-outline-secondary:hover {
-    background: #F1F5F9;
-    border-color: #94A3B8;
+    background: #DBEAFE;
+    border-color: #60A5FA;
     color: #0B2545;
 }
 

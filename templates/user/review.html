@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}{{ survey.title }} - Review{% endblock %}
+{% block body_class %}user-mode-page{% endblock %}
 
 {% block content %}
 <div class="review-wrapper">
@@ -61,10 +62,11 @@
 
 /* Single Card Container */
 .review-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
+    border: 1px solid #BFDBFE;
+    border-top: 4px solid #2563EB;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.09);
     padding: 32px;
     box-sizing: border-box;
 }
@@ -72,9 +74,9 @@
 /* Page Title */
 .review-title {
     font-size: 1.75rem;
-    font-weight: 600;
-    color: #1F2937;
-    margin: 0 0 32px 0;
+    font-weight: 700;
+    color: #0B2545;
+    margin: 0 0 28px 0;
     padding: 0;
     line-height: 1.4;
 }
@@ -89,10 +91,10 @@
 /* Individual Answer Block */
 .answer-block {
     padding: 20px;
-    margin-bottom: 20px;
-    background-color: #F9FAFB;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
+    margin-bottom: 18px;
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
     box-sizing: border-box;
 }
 
@@ -104,7 +106,7 @@
 .question-heading {
     font-size: 1rem;
     font-weight: 600;
-    color: #1F2937;
+    color: #0B2545;
     margin: 0 0 12px 0;
     padding: 0;
     line-height: 1.4;
@@ -113,8 +115,8 @@
 /* Answer Box */
 .answer-box {
     background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 6px;
+    border: 1px solid #DBEAFE;
+    border-radius: 8px;
     padding: 12px 16px;
     margin-bottom: 12px;
     box-sizing: border-box;
@@ -184,25 +186,26 @@
 }
 
 .btn-outline-secondary {
-    background-color: white;
-    border: 1px solid #D1D5DB;
-    color: #374151;
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1D4ED8;
 }
 
 .btn-outline-secondary:hover {
-    background-color: #F9FAFB;
-    border-color: #9CA3AF;
+    background-color: #DBEAFE;
+    border-color: #60A5FA;
+    color: #0B2545;
 }
 
 .btn-primary {
-    background-color: #0B2545;
-    border-color: #0B2545;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    border-color: #2563EB;
     color: white;
 }
 
 .btn-primary:hover {
-    background-color: #13345D;
-    border-color: #13345D;
+    background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+    border-color: #1D4ED8;
     transform: translateY(-1px);
 }
 
