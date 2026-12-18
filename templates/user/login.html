@@ -7,9 +7,9 @@
 {% block content %}
 <div class="auth-shell">
     <div class="auth-card">
-        <p class="auth-eyebrow">Survey Platform</p>
-        <h1>Welcome back</h1>
-        <p class="auth-description">Sign in to pick up where you left off.</p>
+        <p class="auth-eyebrow">Admin Portal</p>
+        <h1>Admin Sign In</h1>
+        <p class="auth-description">Sign in with your administrator credentials.</p>
 
         <form method="post">
             {% csrf_token %}
@@ -30,7 +30,6 @@
             </div>
 
             <button type="submit" class="btn auth-submit">Sign In</button>
-            <p class="auth-switch">Don't have an account? <a href="{% url 'signup' %}">Create one</a></p>
         </form>
     </div>
 </div>

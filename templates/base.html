@@ -51,16 +51,12 @@
         }
 
         body.user-mode-page {
-            background: linear-gradient(155deg, #DCE7F7 0%, #E7EFFB 50%, #D3E1F4 100%);
+            background:
+                radial-gradient(circle at 15% 20%, rgba(147, 197, 253, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(96, 165, 250, 0.35) 0%, transparent 50%),
+                linear-gradient(155deg, #D8E6F8 0%, #E7EFFB 50%, #CFDEF3 100%);
             background-attachment: fixed;
             min-height: 100vh;
-        }
-
-        body.user-mode-page .navbar {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid #BFDBFE;
         }
 
         body.user-mode-page .card {
@@ -92,14 +88,27 @@
         }
 
         .navbar {
-            min-height: 72px;
-            background: #FFFFFF;
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            min-height: 54px;
+            padding-top: 4px;
+            padding-bottom: 4px;
+            margin: 0;
+            border-radius: 0;
+            background: rgba(226, 237, 252, 0.62);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: none;
+            border-bottom: none;
+            box-shadow: none;
             z-index: 1030;
         }
 
         body.home-page .navbar {
+            min-height: 72px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            margin: 0;
+            border-radius: 0;
+            border: none;
             background: var(--hero-gradient);
             background-attachment: fixed;
             backdrop-filter: blur(16px) saturate(120%);
@@ -115,7 +124,7 @@
 
         .navbar-brand {
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.08rem;
             color: var(--primary-navy) !important;
             letter-spacing: -0.02em;
             white-space: nowrap;
@@ -128,14 +137,14 @@
 
         .mode-badge {
             display: inline-block;
-            margin-left: 14px;
-            padding: 4px 10px;
-            background-color: #EFF6FF;
+            margin-left: 12px;
+            padding: 3px 9px;
+            background-color: rgba(255, 255, 255, 0.65);
             border-radius: 9999px;
-            font-size: 0.65rem;
+            font-size: 0.62rem;
             font-weight: 700;
-            color: var(--primary-navy);
-            border: 1px solid #BFDBFE;
+            color: var(--primary-blue);
+            border: 1px solid rgba(147, 197, 253, 0.85);
             letter-spacing: 0.05em;
             white-space: nowrap;
         }
@@ -147,18 +156,38 @@
         }
 
         .navbar-nav .nav-link {
-            color: #475569;
-            padding: 8px 14px !important;
-            font-size: 0.9rem;
+            color: var(--primary-navy);
+            padding: 5px 13px !important;
+            font-size: 0.88rem;
             font-weight: 500;
-            border-radius: 8px;
+            border-radius: 9999px;
             transition: all 0.2s ease;
         }
 
         .navbar-nav .nav-link:hover,
         .navbar-nav .nav-link:focus {
             color: var(--primary-navy);
-            background-color: #F1F5F9;
+            background-color: rgba(255, 255, 255, 0.65);
+        }
+
+        .navbar-nav .nav-link.active {
+            color: var(--primary-blue);
+            background-color: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(191, 219, 254, 0.85);
+            font-weight: 600;
+        }
+
+        .navbar-nav .dropdown-toggle {
+            background-color: rgba(255, 255, 255, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            color: var(--primary-navy) !important;
+            font-weight: 600;
+            padding: 5px 13px !important;
+        }
+
+        .navbar-nav .dropdown-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.82);
+            border-color: rgba(147, 197, 253, 0.85);
         }
 
         body.home-page .navbar-nav .nav-link {
@@ -194,11 +223,11 @@
         }
 
         .navbar-toggler {
-            border-color: var(--border-color);
+            border-color: rgba(11, 37, 69, 0.25);
         }
 
         .navbar-toggler-icon {
-            filter: invert(0.3);
+            filter: invert(0.18);
         }
 
         body.home-page .navbar-toggler {
@@ -206,7 +235,7 @@
         }
 
         body.home-page .navbar-toggler-icon {
-            filter: none;
+            filter: brightness(0) invert(1);
         }
 
         .navbar-nav .dropdown-toggle {
@@ -233,7 +262,7 @@
         }
 
         .sidebar-toggle:hover {
-            background-color: #F1F5F9;
+            background-color: rgba(255, 255, 255, 0.55);
         }
 
         body.home-page .sidebar-toggle:hover {
@@ -244,8 +273,8 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
-            width: 22px;
-            height: 18px;
+            width: 20px;
+            height: 16px;
             justify-content: center;
         }
 
@@ -287,10 +316,10 @@
         .sidebar {
             background: var(--sidebar-bg);
             border-right: 1px solid rgba(255, 255, 255, 0.08);
-            min-height: calc(100vh - 72px);
+            min-height: calc(100vh - 54px);
             position: fixed;
             left: 0;
-            top: 72px;
+            top: 54px;
             width: 256px;
             padding: 18px 12px;
             overflow-y: auto;
@@ -354,9 +383,9 @@
         .main-content {
             transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             margin-left: 0;
-            padding: 32px 40px;
-            margin-top: 72px;
-            min-height: calc(100vh - 72px);
+            padding: 24px 40px;
+            margin-top: 54px;
+            min-height: calc(100vh - 54px);
             background: transparent;
         }
 
@@ -723,7 +752,7 @@
         }
 
         .navbar-spacing {
-            margin-top: 85px !important;
+            margin-top: 66px !important;
             padding-top: 15px !important;
         }
 
@@ -759,7 +788,7 @@
         .sidebar-overlay {
             display: none;
             position: fixed;
-            top: 72px;
+            top: 54px;
             left: 0;
             right: 0;
             bottom: 0;
@@ -883,8 +912,8 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto ms-lg-4">
                     {% if user.is_authenticated %}
-                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'user_surveys' %}">Surveys</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' or request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'user_surveys' %}active{% endif %}" href="{% url 'user_surveys' %}">Surveys</a></li>
                     {% if user.userprofile.role == 'admin' %}
                     <li class="nav-item d-lg-none"><a class="nav-link" href="{% url 'create_survey' %}">Create Survey</a></li>
                     <li class="nav-item d-lg-none"><a class="nav-link" href="{% url 'ai_generator' %}">AI Generator</a></li>
@@ -892,7 +921,7 @@
                     <li class="nav-item d-lg-none"><a class="nav-link" href="{% url 'profile' %}">Settings</a></li>
                     {% endif %}
                     {% else %}
-                    <li class="nav-item"><a class="nav-link" href="{% url 'user_surveys' %}">Surveys</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'user_surveys' %}active{% endif %}" href="{% url 'user_surveys' %}">Surveys</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'landing' %}#how-it-works">How it works</a></li>
                     {% endif %}
                 </ul>

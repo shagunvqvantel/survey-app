@@ -400,3 +400,5 @@ INFO 2026-12-18 15:14:35,902 autoreload 8240 4744 C:\Users\shverma\OneDrive - Qv
 INFO 2026-12-18 15:14:38,003 autoreload 2300 17124 Watching for file changes with StatReloader
 INFO 2026-12-18 15:15:51,235 views 2300 13800 User logged out: shagun.verma@qvantel.com
 INFO 2026-12-18 15:15:54,461 views 2300 13800 User logged in: shagun.verma@qvantel.com
+INFO 2026-12-18 15:44:05,004 autoreload 2300 17124 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\views.py changed, reloading.
+INFO 2026-12-18 15:44:06,879 autoreload 4992 20904 Watching for file changes with StatReloader

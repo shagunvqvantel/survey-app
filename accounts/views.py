@@ -15,21 +15,8 @@ def signup_view(request):
     if request.user.is_authenticated:
         return redirect('/dashboard/')
 
-    if request.method == 'POST':
-        form = SignUpForm(request.POST)
-        if form.is_valid():
-            user = form.save()
-            messages.success(request, 'Account created successfully! Please log in.')
-            logger.info(f"New user registered: {user.email}")
-            return redirect('/accounts/login/')
-        else:
-            for field, errors in form.errors.items():
-                for error in errors:
-                    messages.error(request, f"{field}: {error}")
-    else:
-        form = SignUpForm()
-
-    return render(request, 'user/signup.html', {'form': form})
+    messages.info(request, 'Public registration is disabled. Please sign in with your administrator account.')
+    return redirect('/accounts/login/')
 
 
 def login_view(request):
