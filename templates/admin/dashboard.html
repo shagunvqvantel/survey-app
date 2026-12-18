@@ -5,14 +5,15 @@
 {% block extra_css %}
 <style>
     .admin-page {
-        background: var(--page-bg);
+        background: linear-gradient(155deg, #DCE7F7 0%, #E7EFFB 50%, #D3E1F4 100%);
+        background-attachment: fixed;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
     }
 
     .admin-page .main-content {
-        background: var(--page-bg);
+        background: transparent;
         padding: 28px 32px 36px;
         flex: 1;
         display: flex;
@@ -29,19 +30,20 @@
 
     /* Analytics KPI Strip */
     .analytics-card {
-        background: #FFFFFF;
-        border: 1px solid var(--border-color);
+        background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
+        border: 1px solid #BFDBFE;
+        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
         transition: all 0.25s ease;
         height: 100%;
     }
 
     .analytics-card:hover {
-        border-color: #CBD5E1;
+        border-color: #93C5FD;
         transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(11, 37, 69, 0.08);
+        box-shadow: 0 12px 30px rgba(11, 37, 69, 0.13);
     }
 
     .analytics-card-label {
@@ -67,7 +69,7 @@
     }
 
     .analytics-card:nth-child(3) .analytics-card-value {
-        color: var(--primary-blue);
+        color: #1E40AF;
     }
 
     .analytics-card:nth-child(4) .analytics-card-value {
@@ -76,21 +78,22 @@
 
     /* Current Survey Section */
     .current-survey-card {
-        background: #FFFFFF;
-        border: 1px solid var(--border-color);
+        background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
+        border: 1px solid #BFDBFE;
+        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         overflow: visible;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
         display: flex;
         flex-direction: column;
         height: 100%;
     }
 
     .current-survey-header {
-        background-color: #F8FAFC;
+        background-color: #E6EFFC;
         padding: 14px 20px;
-        border-bottom: 1px solid var(--border-color);
-        border-radius: 14px 14px 0 0;
+        border-bottom: 1px solid #BFDBFE;
+        border-radius: 10px 10px 0 0;
         flex-shrink: 0;
     }
 
@@ -102,7 +105,7 @@
     }
 
     .current-survey-body {
-        background: #FFFFFF;
+        background: transparent;
         padding: 20px;
         display: flex;
         flex-direction: column;
@@ -145,8 +148,8 @@
 
     .analytics-item {
         text-align: center;
-        background: #F8FAFC;
-        border: 1px solid var(--border-color);
+        background: #E8F0FE;
+        border: 1px solid #BFDBFE;
         border-radius: 10px;
         padding: 10px 8px;
     }
@@ -159,7 +162,7 @@
     }
 
     .analytics-item-value {
-        color: var(--primary-navy);
+        color: #1E40AF;
         font-size: 1.25rem;
         font-weight: 700;
     }
@@ -171,8 +174,8 @@
     }
 
     .current-survey-actions .btn {
-        background: var(--primary-navy);
-        border: 1px solid var(--primary-navy);
+        background: linear-gradient(135deg, #1E40AF 0%, #0B2545 100%);
+        border: 1px solid #1E40AF;
         color: #FFFFFF;
         font-weight: 600;
         padding: 8px 16px;
@@ -184,31 +187,32 @@
     }
 
     .current-survey-actions .btn:hover {
-        background: var(--primary-navy-hover);
-        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.18);
+        background: linear-gradient(135deg, #1E3A8A 0%, #081E38 100%);
+        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.22);
         transform: translateY(-1px);
         color: #FFFFFF;
     }
 
     .current-survey-actions .btn-secondary {
-        background: #FFFFFF;
-        border-color: #CBD5E1;
-        color: var(--primary-navy);
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+        color: #1E40AF;
     }
 
     .current-survey-actions .btn-secondary:hover {
-        background: #F1F5F9;
-        border-color: #94A3B8;
-        color: var(--primary-navy);
+        background: #DBEAFE;
+        border-color: #93C5FD;
+        color: #0B2545;
     }
 
     .surveys-table-card {
-        background: #FFFFFF;
-        border: 1px solid var(--border-color);
+        background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
+        border: 1px solid #BFDBFE;
+        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         padding: 20px 24px;
         overflow: visible;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
         display: flex;
         flex-direction: column;
         min-height: 0;
@@ -337,8 +341,8 @@
     }
 
     .btn-create-new {
-        background: var(--primary-navy);
-        border: 1px solid var(--primary-navy);
+        background: linear-gradient(135deg, #1E40AF 0%, #0B2545 100%);
+        border: 1px solid #1E40AF;
         color: #FFFFFF;
         font-weight: 600;
         padding: 7px 14px;
@@ -353,16 +357,16 @@
     }
 
     .btn-create-new:hover {
-        background: var(--primary-navy-hover);
-        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.2);
+        background: linear-gradient(135deg, #1E3A8A 0%, #081E38 100%);
+        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.22);
         transform: translateY(-1px);
         color: #FFFFFF;
     }
 
     .btn-view-all {
-        background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        color: var(--primary-navy);
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        color: #1E40AF;
         font-weight: 600;
         padding: 5px 12px;
         border-radius: 9999px;
@@ -377,9 +381,9 @@
     }
 
     .btn-view-all:hover {
-        background: #EFF6FF;
-        border-color: var(--primary-blue);
-        color: var(--primary-blue);
+        background: #DBEAFE;
+        border-color: #93C5FD;
+        color: #0B2545;
     }
 
     .surveys-table-footer {
@@ -615,7 +619,7 @@
             {% else %}
             <div class="surveys-empty">
                 <i class="bi bi-inbox"></i>
-                <p>No surveys. <a href="{% url 'create_survey' %}" style="color: #2563EB; font-weight: 600;">Create one</a></p>
+                <p>No surveys. <a href="{% url 'create_survey' %}" style="color: #1E40AF; font-weight: 600;">Create one</a></p>
             </div>
             {% endif %}
         </div>

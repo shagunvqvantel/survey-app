@@ -5,14 +5,15 @@
 {% block extra_css %}
 <style>
     .admin-page {
-        background: var(--page-bg);
+        background: linear-gradient(155deg, #DCE7F7 0%, #E7EFFB 50%, #D3E1F4 100%);
+        background-attachment: fixed;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
     }
 
     .admin-page .main-content {
-        background: var(--page-bg);
+        background: transparent;
         padding: 28px 32px 36px;
         flex: 1;
         display: flex;
@@ -36,19 +37,20 @@
     }
 
     .analytics-card {
-        background: #FFFFFF;
-        border: 1px solid var(--border-color);
+        background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
+        border: 1px solid #BFDBFE;
+        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
         transition: all 0.25s ease;
         height: 100%;
     }
 
     .analytics-card:hover {
-        border-color: #CBD5E1;
+        border-color: #93C5FD;
         transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(11, 37, 69, 0.08);
+        box-shadow: 0 12px 30px rgba(11, 37, 69, 0.13);
     }
 
     .analytics-card-label {
@@ -74,7 +76,7 @@
     }
 
     .analytics-card:nth-child(3) .analytics-card-value {
-        color: var(--primary-blue);
+        color: #1E40AF;
     }
 
     .analytics-card:nth-child(4) .analytics-card-value {
@@ -83,11 +85,12 @@
 
     /* Surveys Table Styling */
     .surveys-container {
-        background: #FFFFFF;
-        border: 1px solid var(--border-color);
+        background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
+        border: 1px solid #BFDBFE;
+        border-top: 4px solid #1E40AF;
         border-radius: 14px;
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
         display: flex;
         flex-direction: column;
         flex: 1;
@@ -95,9 +98,9 @@
     }
 
     .surveys-header {
-        background-color: #F8FAFC;
+        background-color: #E6EFFC;
         padding: 16px 20px;
-        border-bottom: 1px solid var(--border-color);
+        border-bottom: 1px solid #BFDBFE;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -112,8 +115,8 @@
     }
 
     .surveys-header .btn-create {
-        background: var(--primary-navy);
-        border: 1px solid var(--primary-navy);
+        background: linear-gradient(135deg, #1E40AF 0%, #0B2545 100%);
+        border: 1px solid #1E40AF;
         color: #FFFFFF;
         font-weight: 600;
         padding: 8px 14px;
@@ -127,8 +130,8 @@
     }
 
     .surveys-header .btn-create:hover {
-        background: var(--primary-navy-hover);
-        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.2);
+        background: linear-gradient(135deg, #1E3A8A 0%, #081E38 100%);
+        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.22);
         transform: translateY(-1px);
         color: #FFFFFF;
     }
@@ -422,7 +425,7 @@
         {% else %}
         <div class="surveys-empty">
             <i class="bi bi-inbox"></i>
-            <p>No surveys yet. <a href="{% url 'create_survey' %}" style="color: #2563EB; font-weight: 600;">Create one</a></p>
+            <p>No surveys yet. <a href="{% url 'create_survey' %}" style="color: #1E40AF; font-weight: 600;">Create one</a></p>
         </div>
         {% endif %}
     </div>

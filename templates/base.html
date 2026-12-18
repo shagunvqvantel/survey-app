@@ -11,12 +11,12 @@
             --primary-navy: #0B2545;
             --primary-navy-hover: #13345D;
             --secondary-navy: #1E3A5F;
-            --primary-blue: #2563EB;
-            --primary-blue-hover: #1D4ED8;
+            --primary-blue: #1E40AF;
+            --primary-blue-hover: #1E3A8A;
             --sidebar-bg: #081E38;
-            --page-bg: #F5F7FA;
+            --page-bg: #E4EDF9;
             --card-bg: #FFFFFF;
-            --border-color: #E2E8F0;
+            --border-color: #BFDBFE;
             --text-dark: #1E293B;
             --text-label: #334155;
             --text-muted: #64748B;
@@ -34,7 +34,8 @@
         }
 
         body {
-            background: var(--page-bg);
+            background: linear-gradient(155deg, #DCE7F7 0%, #E7EFFB 50%, #D3E1F4 100%);
+            background-attachment: fixed;
             color: var(--text-dark);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             line-height: 1.6;
@@ -47,42 +48,42 @@
         }
 
         body.user-mode-page {
-            background: linear-gradient(155deg, #E8F1FF 0%, #F2F7FF 50%, #DCEAFF 100%);
+            background: linear-gradient(155deg, #DCE7F7 0%, #E7EFFB 50%, #D3E1F4 100%);
             background-attachment: fixed;
             min-height: 100vh;
         }
 
         body.user-mode-page .navbar {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid #DBEAFE;
+            border-bottom: 1px solid #BFDBFE;
         }
 
         body.user-mode-page .card {
-            background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
+            background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
             border: 1px solid #BFDBFE;
             border-top: 4px solid var(--primary-blue);
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+            box-shadow: 0 8px 24px rgba(11, 37, 69, 0.09);
         }
 
         body.user-mode-page .card:hover {
             border-color: #93C5FD;
-            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.13);
+            box-shadow: 0 12px 30px rgba(11, 37, 69, 0.14);
             transform: translateY(-2px);
         }
 
         body.user-mode-page .btn-primary {
-            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-            border-color: #2563EB;
+            background: linear-gradient(135deg, #1E40AF 0%, #0B2545 100%);
+            border-color: #1E40AF;
             color: #FFFFFF;
         }
 
         body.user-mode-page .btn-primary:hover,
         body.user-mode-page .btn-primary:focus {
-            background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
-            border-color: #1D4ED8;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+            background: linear-gradient(135deg, #1E3A8A 0%, #081E38 100%);
+            border-color: #1E3A8A;
+            box-shadow: 0 6px 16px rgba(11, 37, 69, 0.28);
             color: #FFFFFF;
         }
 
@@ -352,30 +353,31 @@
             padding: 32px 40px;
             margin-top: 72px;
             min-height: calc(100vh - 72px);
-            background: var(--page-bg);
+            background: linear-gradient(155deg, #DCE7F7 0%, #E7EFFB 50%, #D3E1F4 100%);
         }
 
         .card {
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            border: 1px solid #BFDBFE;
+            border-top: 4px solid var(--primary-blue);
+            background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
+            box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
             margin-bottom: 24px;
             border-radius: 14px;
             transition: all 0.25s ease;
         }
 
         .card:hover {
-            border-color: #CBD5E1;
-            box-shadow: 0 6px 18px rgba(11, 37, 69, 0.07);
+            border-color: #93C5FD;
+            box-shadow: 0 12px 30px rgba(11, 37, 69, 0.13);
         }
 
         .card-header {
-            background-color: #F8FAFC;
-            border-bottom: 1px solid var(--border-color);
+            background-color: #E6EFFC;
+            border-bottom: 1px solid #BFDBFE;
             padding: 16px 20px;
             font-weight: 600;
-            color: var(--secondary-navy);
-            border-radius: 14px 14px 0 0;
+            color: var(--primary-navy);
+            border-radius: 10px 10px 0 0;
         }
 
         .card-body {
@@ -437,8 +439,8 @@
         }
 
         .btn-primary {
-            background: var(--primary-navy);
-            border: 1px solid var(--primary-navy);
+            background: linear-gradient(135deg, #1E40AF 0%, #0B2545 100%);
+            border: 1px solid #1E40AF;
             color: #FFFFFF;
             font-weight: 600;
             border-radius: 8px;
@@ -447,10 +449,10 @@
 
         .btn-primary:hover,
         .btn-primary:focus {
-            background: var(--primary-navy-hover);
-            border-color: var(--primary-navy-hover);
+            background: linear-gradient(135deg, #1E3A8A 0%, #081E38 100%);
+            border-color: #1E3A8A;
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(11, 37, 69, 0.2);
+            box-shadow: 0 6px 16px rgba(11, 37, 69, 0.24);
             color: #FFFFFF;
         }
 
