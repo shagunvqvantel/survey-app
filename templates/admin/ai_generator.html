@@ -47,6 +47,67 @@
         font-size: 0.88rem;
         line-height: 1.4;
     }
+
+    .category-config-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .category-config-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(191, 219, 254, 0.75);
+        transition: all 0.2s ease;
+    }
+
+    .category-config-row.is-disabled {
+        opacity: 0.55;
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .category-check-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--primary-navy);
+        font-size: 0.92rem;
+    }
+
+    .category-check-sub {
+        display: block;
+        font-weight: 400;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+    }
+
+    .category-count-input {
+        width: 82px !important;
+        margin-bottom: 0 !important;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .total-questions-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        color: var(--primary-blue);
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
 </style>
 {% endblock %}
 
@@ -57,19 +118,61 @@
     <div class="col-md-8">
         <div class="card">
             <div class="card-body">
-                <p class="text-muted mb-4">
-                    Enter a topic and let AI generate a professional survey with multiple question types.
+                <p class="text-muted mb-3">
+                    Enter a topic, choose your question categories, and specify how many questions to generate for each.
                 </p>
 
-                <form method="post">
+                <form method="post" id="aiGeneratorForm">
                     {% csrf_token %}
-                    <div class="mb-4">
+                    <div class="mb-3">
                         <label for="topic" class="form-label">Survey Topic *</label>
                         <input type="text" class="form-control" id="topic" name="topic" placeholder="e.g., Employee Satisfaction, Customer Feedback" required>
                         <small class="text-muted">Example topics: Employee Satisfaction, Customer Satisfaction, Product Feedback, Training Feedback</small>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-lg">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="form-label mb-0">Question Categories & Counts</label>
+                            <span class="total-questions-pill">Total: <span id="totalQuestionsCount">10</span> Questions</span>
+                        </div>
+
+                        <div class="category-config-list">
+                            <div class="category-config-row" data-category="rating">
+                                <label class="category-check-label" for="include_rating">
+                                    <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_rating" name="include_rating" checked>
+                                    <span>
+                                        Rating Questions
+                                        <span class="category-check-sub">1–5 scale quantitative feedback</span>
+                                    </span>
+                                </label>
+                                <input type="number" class="form-control category-count-input" id="rating_count" name="rating_count" min="0" max="20" value="5" aria-label="Number of rating questions">
+                            </div>
+
+                            <div class="category-config-row" data-category="multiple_choice">
+                                <label class="category-check-label" for="include_multiple_choice">
+                                    <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_multiple_choice" name="include_multiple_choice" checked>
+                                    <span>
+                                        Multiple Choice (MCQ)
+                                        <span class="category-check-sub">Pre-defined options for specific insights</span>
+                                    </span>
+                                </label>
+                                <input type="number" class="form-control category-count-input" id="multiple_choice_count" name="multiple_choice_count" min="0" max="20" value="3" aria-label="Number of multiple choice questions">
+                            </div>
+
+                            <div class="category-config-row" data-category="text">
+                                <label class="category-check-label" for="include_text">
+                                    <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_text" name="include_text" checked>
+                                    <span>
+                                        Descriptive / Open-Ended
+                                        <span class="category-check-sub">Free-form text for detailed feedback</span>
+                                    </span>
+                                </label>
+                                <input type="number" class="form-control category-count-input" id="text_count" name="text_count" min="0" max="20" value="2" aria-label="Number of descriptive questions">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg mb-0">
                         Generate Survey
                     </button>
                 </form>
@@ -80,20 +183,66 @@
     <div class="col-md-4">
         <div class="what-youll-get">
             <div class="get-item">
-                <h6>5 Rating Questions</h6>
+                <h6><span id="previewRatingCount">5</span> Rating Questions</h6>
                 <p>1-5 scale questions for quantitative feedback.</p>
             </div>
 
             <div class="get-item">
-                <h6>3 Multiple Choice</h6>
+                <h6><span id="previewMcqCount">3</span> Multiple Choice</h6>
                 <p>Pre-defined options for specific insights.</p>
             </div>
 
             <div class="get-item">
-                <h6>2 Open-Ended</h6>
+                <h6><span id="previewTextCount">2</span> Descriptive Questions</h6>
                 <p>Free-form text for detailed feedback.</p>
             </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const categories = [
+        { toggle: 'include_rating', input: 'rating_count', preview: 'previewRatingCount' },
+        { toggle: 'include_multiple_choice', input: 'multiple_choice_count', preview: 'previewMcqCount' },
+        { toggle: 'include_text', input: 'text_count', preview: 'previewTextCount' }
+    ];
+    const totalEl = document.getElementById('totalQuestionsCount');
+
+    function syncCounts() {
+        let total = 0;
+        categories.forEach(function(cat) {
+            const toggleEl = document.getElementById(cat.toggle);
+            const inputEl = document.getElementById(cat.input);
+            const previewEl = document.getElementById(cat.preview);
+            const rowEl = toggleEl.closest('.category-config-row');
+
+            let val = parseInt(inputEl.value, 10);
+            if (isNaN(val) || val < 0) val = 0;
+            if (val > 20) val = 20;
+
+            if (!toggleEl.checked) {
+                inputEl.disabled = true;
+                rowEl.classList.add('is-disabled');
+                previewEl.textContent = '0';
+            } else {
+                inputEl.disabled = false;
+                rowEl.classList.remove('is-disabled');
+                previewEl.textContent = val;
+                total += val;
+            }
+        });
+        totalEl.textContent = total;
+    }
+
+    categories.forEach(function(cat) {
+        document.getElementById(cat.toggle).addEventListener('change', syncCounts);
+        document.getElementById(cat.input).addEventListener('input', syncCounts);
+    });
+
+    syncCounts();
+});
+</script>
 {% endblock %}

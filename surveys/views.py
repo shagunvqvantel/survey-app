@@ -386,13 +386,35 @@ def ai_generator_view(request):
         return redirect('dashboard')
 
     if request.method == 'POST':
-        topic = request.POST.get('topic')
+        topic = (request.POST.get('topic') or '').strip()
         if not topic:
             messages.error(request, 'Please enter a survey topic.')
             return redirect('ai_generator')
 
+        def _parse_count(field_name, checkbox_name, default_val):
+            if checkbox_name not in request.POST:
+                return 0
+            try:
+                val = int(request.POST.get(field_name, default_val))
+                return max(0, min(20, val))
+            except (TypeError, ValueError):
+                return default_val
+
+        rating_count = _parse_count('rating_count', 'include_rating', 5)
+        multiple_choice_count = _parse_count('multiple_choice_count', 'include_multiple_choice', 3)
+        text_count = _parse_count('text_count', 'include_text', 2)
+
+        if rating_count + multiple_choice_count + text_count == 0:
+            messages.error(request, 'Please select at least one question category with 1 or more questions.')
+            return redirect('ai_generator')
+
         # Generate questions using EGM
-        generated_questions = generate_survey_questions(topic)
+        generated_questions = generate_survey_questions(
+            topic,
+            rating_count=rating_count,
+            multiple_choice_count=multiple_choice_count,
+            text_count=text_count,
+        )
 
         context = {
             'topic': topic,

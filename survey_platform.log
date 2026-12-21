@@ -403,3 +403,6 @@ INFO 2026-12-18 15:15:54,461 views 2300 13800 User logged in: shagun.verma@qvant
 INFO 2026-12-18 15:44:05,004 autoreload 2300 17124 C:\Users\shverma\OneDrive - Qvantel\Documents\survey app\accounts\views.py changed, reloading.
 INFO 2026-12-18 15:44:06,879 autoreload 4992 20904 Watching for file changes with StatReloader
 INFO 2026-12-18 15:57:44,162 views 4992 25220 User logged out: shagun.verma@qvantel.com
+INFO 2026-12-21 11:38:07,618 egm_service 24384 5568 Generated 7 survey questions for topic: Onboarding (rating=2, mcq=4, text=1)
+INFO 2026-12-21 11:38:07,619 egm_service 24384 5568 Generated 3 survey questions for topic: Onboarding (rating=0, mcq=3, text=0)
+INFO 2026-12-21 11:38:07,731 egm_service 24384 5568 Generated 5 survey questions for topic: Remote Work (rating=2, mcq=3, text=0)
