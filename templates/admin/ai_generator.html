@@ -4,6 +4,32 @@
 
 {% block extra_css %}
 <style>
+    .main-content {
+        padding: 18px 36px 20px;
+    }
+
+    .ai-gen-shell {
+        max-width: 1020px;
+        margin: 0 auto;
+    }
+
+    .ai-gen-title {
+        margin-bottom: 14px;
+        font-size: 1.5rem;
+    }
+
+    .ai-gen-shell .row {
+        margin-bottom: 0;
+    }
+
+    .ai-gen-shell .card {
+        margin-bottom: 0;
+    }
+
+    .ai-gen-shell .card-body {
+        padding: 16px 20px;
+    }
+
     .what-youll-get {
         padding: 0;
         background: transparent;
@@ -11,47 +37,47 @@
         box-shadow: none;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
     }
 
     .what-youll-get h5 {
         margin: 0;
         font-weight: 700;
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         color: var(--primary-navy);
     }
 
     .get-item {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        padding: 14px 16px;
+        gap: 3px;
+        padding: 11px 14px;
         background: rgba(255, 255, 255, 0.52);
         border: 1px solid rgba(255, 255, 255, 0.72);
         backdrop-filter: blur(20px) saturate(150%);
         -webkit-backdrop-filter: blur(20px) saturate(150%);
         box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
-        border-radius: 14px;
+        border-radius: 12px;
     }
 
     .get-item h6 {
         margin: 0;
         font-weight: 600;
         color: var(--primary-navy);
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
 
     .get-item p {
         margin: 0;
         color: var(--text-muted);
-        font-size: 0.88rem;
-        line-height: 1.4;
+        font-size: 0.82rem;
+        line-height: 1.35;
     }
 
     .category-config-list {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
     }
 
     .category-config-row {
@@ -59,8 +85,8 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 10px 14px;
-        border-radius: 12px;
+        padding: 8px 12px;
+        border-radius: 10px;
         background: rgba(255, 255, 255, 0.55);
         border: 1px solid rgba(191, 219, 254, 0.75);
         transition: all 0.2s ease;
@@ -79,122 +105,127 @@
         cursor: pointer;
         font-weight: 600;
         color: var(--primary-navy);
-        font-size: 0.92rem;
+        font-size: 0.88rem;
+        line-height: 1.25;
     }
 
     .category-check-sub {
         display: block;
         font-weight: 400;
-        font-size: 0.78rem;
+        font-size: 0.75rem;
         color: var(--text-muted);
     }
 
     .category-count-input {
-        width: 82px !important;
+        width: 74px !important;
+        padding: 4px 8px !important;
         margin-bottom: 0 !important;
         text-align: center;
         font-weight: 600;
+        font-size: 0.9rem !important;
     }
 
     .total-questions-pill {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 4px 12px;
+        padding: 3px 10px;
         border-radius: 9999px;
         background: #EFF6FF;
         border: 1px solid #BFDBFE;
         color: var(--primary-blue);
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 700;
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<h2 class="mb-4">AI Survey Generator</h2>
+<div class="ai-gen-shell">
+    <h2 class="ai-gen-title">AI Survey Generator</h2>
 
-<div class="row">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-body">
-                <p class="text-muted mb-3">
-                    Enter a topic, choose your question categories, and specify how many questions to generate for each.
-                </p>
+    <div class="row g-3 align-items-start">
+        <div class="col-md-8 mb-0">
+            <div class="card">
+                <div class="card-body">
+                    <p class="text-muted small mb-2">
+                        Enter a topic, choose your question categories, and specify how many questions to generate for each.
+                    </p>
 
-                <form method="post" id="aiGeneratorForm">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="topic" class="form-label">Survey Topic *</label>
-                        <input type="text" class="form-control" id="topic" name="topic" placeholder="e.g., Employee Satisfaction, Customer Feedback" required>
-                        <small class="text-muted">Example topics: Employee Satisfaction, Customer Satisfaction, Product Feedback, Training Feedback</small>
-                    </div>
-
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label class="form-label mb-0">Question Categories & Counts</label>
-                            <span class="total-questions-pill">Total: <span id="totalQuestionsCount">10</span> Questions</span>
+                    <form method="post" id="aiGeneratorForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="topic" class="form-label mb-1">Survey Topic *</label>
+                            <input type="text" class="form-control mb-1" id="topic" name="topic" placeholder="e.g., Employee Satisfaction, Customer Feedback" required>
+                            <small class="text-muted" style="font-size: 0.78rem;">Examples: Employee Satisfaction, Customer Satisfaction, Product Feedback, Training Feedback</small>
                         </div>
 
-                        <div class="category-config-list">
-                            <div class="category-config-row" data-category="rating">
-                                <label class="category-check-label" for="include_rating">
-                                    <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_rating" name="include_rating" checked>
-                                    <span>
-                                        Rating Questions
-                                        <span class="category-check-sub">1–5 scale quantitative feedback</span>
-                                    </span>
-                                </label>
-                                <input type="number" class="form-control category-count-input" id="rating_count" name="rating_count" min="0" max="20" value="5" aria-label="Number of rating questions">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label mb-0">Question Categories & Counts</label>
+                                <span class="total-questions-pill">Total: <span id="totalQuestionsCount">10</span> Questions</span>
                             </div>
 
-                            <div class="category-config-row" data-category="multiple_choice">
-                                <label class="category-check-label" for="include_multiple_choice">
-                                    <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_multiple_choice" name="include_multiple_choice" checked>
-                                    <span>
-                                        Multiple Choice (MCQ)
-                                        <span class="category-check-sub">Pre-defined options for specific insights</span>
-                                    </span>
-                                </label>
-                                <input type="number" class="form-control category-count-input" id="multiple_choice_count" name="multiple_choice_count" min="0" max="20" value="3" aria-label="Number of multiple choice questions">
-                            </div>
+                            <div class="category-config-list">
+                                <div class="category-config-row" data-category="rating">
+                                    <label class="category-check-label" for="include_rating">
+                                        <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_rating" name="include_rating" checked>
+                                        <span>
+                                            Rating Questions
+                                            <span class="category-check-sub">1–5 scale quantitative feedback</span>
+                                        </span>
+                                    </label>
+                                    <input type="number" class="form-control category-count-input" id="rating_count" name="rating_count" min="0" max="20" value="5" aria-label="Number of rating questions">
+                                </div>
 
-                            <div class="category-config-row" data-category="text">
-                                <label class="category-check-label" for="include_text">
-                                    <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_text" name="include_text" checked>
-                                    <span>
-                                        Descriptive / Open-Ended
-                                        <span class="category-check-sub">Free-form text for detailed feedback</span>
-                                    </span>
-                                </label>
-                                <input type="number" class="form-control category-count-input" id="text_count" name="text_count" min="0" max="20" value="2" aria-label="Number of descriptive questions">
+                                <div class="category-config-row" data-category="multiple_choice">
+                                    <label class="category-check-label" for="include_multiple_choice">
+                                        <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_multiple_choice" name="include_multiple_choice" checked>
+                                        <span>
+                                            Multiple Choice (MCQ)
+                                            <span class="category-check-sub">Pre-defined options for specific insights</span>
+                                        </span>
+                                    </label>
+                                    <input type="number" class="form-control category-count-input" id="multiple_choice_count" name="multiple_choice_count" min="0" max="20" value="3" aria-label="Number of multiple choice questions">
+                                </div>
+
+                                <div class="category-config-row" data-category="text">
+                                    <label class="category-check-label" for="include_text">
+                                        <input class="form-check-input mt-0 category-toggle" type="checkbox" id="include_text" name="include_text" checked>
+                                        <span>
+                                            Descriptive / Open-Ended
+                                            <span class="category-check-sub">Free-form text for detailed feedback</span>
+                                        </span>
+                                    </label>
+                                    <input type="number" class="form-control category-count-input" id="text_count" name="text_count" min="0" max="20" value="2" aria-label="Number of descriptive questions">
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <button type="submit" class="btn btn-primary btn-lg mb-0">
-                        Generate Survey
-                    </button>
-                </form>
+                        <button type="submit" class="btn btn-primary px-4 py-2 mb-0">
+                            Generate Survey
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="what-youll-get">
-            <div class="get-item">
-                <h6><span id="previewRatingCount">5</span> Rating Questions</h6>
-                <p>1-5 scale questions for quantitative feedback.</p>
-            </div>
+        <div class="col-md-4 mb-0">
+            <div class="what-youll-get">
+                <div class="get-item">
+                    <h6><span id="previewRatingCount">5</span> Rating Questions</h6>
+                    <p>1-5 scale questions for quantitative feedback.</p>
+                </div>
 
-            <div class="get-item">
-                <h6><span id="previewMcqCount">3</span> Multiple Choice</h6>
-                <p>Pre-defined options for specific insights.</p>
-            </div>
+                <div class="get-item">
+                    <h6><span id="previewMcqCount">3</span> Multiple Choice</h6>
+                    <p>Pre-defined options for specific insights.</p>
+                </div>
 
-            <div class="get-item">
-                <h6><span id="previewTextCount">2</span> Descriptive Questions</h6>
-                <p>Free-form text for detailed feedback.</p>
+                <div class="get-item">
+                    <h6><span id="previewTextCount">2</span> Descriptive Questions</h6>
+                    <p>Free-form text for detailed feedback.</p>
+                </div>
             </div>
         </div>
     </div>

@@ -406,3 +406,6 @@ INFO 2026-12-18 15:57:44,162 views 4992 25220 User logged out: shagun.verma@qvan
 INFO 2026-12-21 11:38:07,618 egm_service 24384 5568 Generated 7 survey questions for topic: Onboarding (rating=2, mcq=4, text=1)
 INFO 2026-12-21 11:38:07,619 egm_service 24384 5568 Generated 3 survey questions for topic: Onboarding (rating=0, mcq=3, text=0)
 INFO 2026-12-21 11:38:07,731 egm_service 24384 5568 Generated 5 survey questions for topic: Remote Work (rating=2, mcq=3, text=0)
+INFO 2026-12-21 11:44:59,282 autoreload 11216 25176 Watching for file changes with StatReloader
+WARNING 2026-12-21 11:45:30,112 log 11216 31920 Not Found: /favicon.ico
+INFO 2026-12-21 11:45:34,955 views 11216 31920 User logged in: shagun.verma@qvantel.com
